@@ -55,3 +55,24 @@ Examples:
 - `feat(hero): add typewriter animation`
 - `fix(assets): resolve paths relative to BASE_URL`
 - `ci(deploy): add GitHub Pages workflow`
+
+## Skills
+
+`.claude/skills/` holds vendored agent skills (see `.claude/skills/README.md`).
+
+**`ui-ux-pro-max`** — use it whenever a task changes how the site looks, feels,
+moves, or is interacted with: new sections, color/typography/spacing decisions,
+layout, animation, accessibility, chart styling, UI review. Skip it for pure
+logic, build, or CI work.
+
+```bash
+cd .claude/skills/ui-ux-pro-max
+python3 scripts/search.py "<query>" --domain ux          # ux|style|color|typography|chart|landing|product|icons|gsap|react
+python3 scripts/search.py "<query>" --stack react         # stack: react (this repo)
+python3 scripts/search.py "<product> <keywords>" --design-system
+```
+
+Query with one dominant intent and 2–5 terms; read `SKILL.md` for the full
+workflow and `references/quick-reference.md` for every UX rule. Results are
+recommendations — they never override the terminal aesthetic and CSS custom
+properties this site is built around.

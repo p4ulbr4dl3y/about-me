@@ -29,3 +29,7 @@ npm-debug.log*
 *.tsbuildinfo
 
 
+
+# Python (vendored skill scripts)
+__pycache__/
+*.pyc
