@@ -2,12 +2,10 @@ import { useEffect, useRef, type ReactNode } from 'react'
 
 interface RevealSectionProps {
   children: ReactNode
-  className?: string
-  id?: string
   delay?: number
 }
 
-export function RevealSection({ children, className = '', id, delay = 0 }: RevealSectionProps) {
+export function RevealSection({ children, delay = 0 }: RevealSectionProps) {
   const ref = useRef<HTMLElement>(null)
 
   useEffect(() => {
@@ -31,7 +29,7 @@ export function RevealSection({ children, className = '', id, delay = 0 }: Revea
   }, [delay])
 
   return (
-    <section ref={ref} className={`reveal-section ${className}`} id={id}>
+    <section ref={ref} className="reveal-section">
       {children}
     </section>
   )

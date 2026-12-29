@@ -1,10 +1,10 @@
-export interface ProjectImage {
+interface ProjectImage {
   src: string
   alt: string
   fullWidth?: boolean
 }
 
-export interface ProjectDiagram {
+interface ProjectDiagram {
   file: string
   title: string
 }
@@ -14,8 +14,6 @@ export interface Project {
   title: string
   tags?: string[]
   description: string[]
-  /** Отдельный абзац с HTML-разметкой (опционально) */
-  descriptionHtml?: string
   diagrams?: ProjectDiagram[]
   images?: ProjectImage[]
 }

@@ -1,4 +1,4 @@
-export interface Award {
+interface Award {
   id: string
   year: string
   rank: string

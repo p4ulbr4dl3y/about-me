@@ -4,7 +4,6 @@ import { useLightbox } from './useLightbox'
 export function Lightbox() {
   const { isOpen, src, alt, caption, closeLightbox } = useLightbox()
   const modalRef = useRef<HTMLDivElement>(null)
-  const closeBtnRef = useRef<HTMLButtonElement>(null)
   const previousFocusRef = useRef<HTMLElement | null>(null)
 
   useEffect(() => {
@@ -92,7 +91,6 @@ export function Lightbox() {
       onTouchEnd={handleBackdropTouchEnd}
     >
       <button
-        ref={closeBtnRef}
         type="button"
         className="lightbox-close"
         onClick={handleClose}

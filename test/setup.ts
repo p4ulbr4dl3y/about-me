@@ -12,21 +12,6 @@ class IntersectionObserverMock {
 // @ts-expect-error assign mock to global
 globalThis.IntersectionObserver = IntersectionObserverMock
 
-// jsdom lacks matchMedia used for media queries
-if (!window.matchMedia) {
-  window.matchMedia = (query: string) =>
-    ({
-      matches: false,
-      media: query,
-      onchange: null,
-      addListener: () => {},
-      removeListener: () => {},
-      addEventListener: () => {},
-      removeEventListener: () => {},
-      dispatchEvent: () => false,
-    }) as MediaQueryList
-}
-
 // scrollIntoView not implemented in jsdom
 Element.prototype.scrollIntoView = () => {}
 
