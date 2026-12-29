@@ -1,107 +1,44 @@
 /* ========================================
-   Hero / About — terminal window card
+   Hero / About
    ======================================== */
 
-.hero-window {
-    background-color: var(--surface);
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.05),
-        0 40px 80px -60px rgba(0, 0, 0, 0.9);
-}
-
-.window-bar {
-    display: flex;
-    align-items: center;
-    gap: var(--s-3);
-    padding: 0.6rem var(--s-4);
-    background-color: var(--surface-2);
-    border-bottom: 1px solid var(--line);
-    font-size: var(--text-2xs);
-    color: var(--text-dim);
-}
-
-.window-dots {
-    display: inline-flex;
-    gap: 0.35rem;
-    flex-shrink: 0;
-}
-
-.window-dots span {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background-color: var(--line-strong);
-}
-
-.window-dots span:first-child {
-    background-color: var(--accent-line);
-}
-
-.window-path {
-    color: var(--text-muted);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.window-path .prompt {
-    color: var(--accent);
-}
-
-.window-tag {
-    margin-left: auto;
-    color: var(--text-dim);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    font-size: 0.6875rem;
-}
-
-.hero-body {
+.hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: 'text avatar';
+    grid-template-areas: 'text portrait';
     gap: var(--s-5);
     align-items: start;
-    padding: clamp(1.25rem, 3vw, 2rem);
 }
 
-.hero-text {
+.hero__text {
     grid-area: text;
     min-width: 0;
 }
 
-.hero-name {
+.hero__name {
     font-size: var(--text-xl);
     font-weight: 500;
-    line-height: 1.15;
+    line-height: 1.2;
     letter-spacing: -0.02em;
     color: var(--text);
-    margin-bottom: 0.35rem;
 }
 
-.hero-role {
+.hero__role {
+    margin-top: 0.35rem;
     font-size: var(--text-sm);
-    color: var(--accent);
-    margin-bottom: var(--s-4);
-}
-
-.hero-role .sep {
-    color: var(--text-dim);
-    margin: 0 0.35em;
+    color: var(--text-muted);
 }
 
 .bio {
+    margin-top: var(--s-4);
+    max-width: var(--measure);
     color: var(--text-muted);
     font-size: var(--text-md);
     line-height: 1.7;
-    max-width: var(--measure);
 }
 
 .bio p + p {
-    margin-top: 0.7em;
+    margin-top: 0.65em;
 }
 
 .bio strong {
@@ -109,110 +46,68 @@
     font-weight: 500;
 }
 
-.hero-contacts {
+.portrait {
+    grid-area: portrait;
+    width: 148px;
+    height: 148px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    filter: grayscale(100%);
+    transition: filter 0.3s ease;
+}
+
+.portrait:hover {
+    filter: none;
+}
+
+.contacts {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--s-2);
-    margin-top: var(--s-5);
+    gap: 0.35rem 1.25rem;
+    margin-top: var(--s-4);
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-xs);
 }
 
-.contact-link {
+.contacts a {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
     min-height: var(--tap);
-    padding: 0 0.9rem;
-    background-color: var(--surface-2);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    color: var(--text);
-    font-size: var(--text-xs);
-    text-decoration: none;
-    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    color: var(--text-muted);
 }
 
-.contact-link:hover {
-    border-color: var(--accent-line);
-    background-color: var(--accent-soft);
+.contacts a:hover {
     color: var(--accent);
 }
 
-.contact-link:active {
-    background-color: var(--surface-3);
-}
-
-.contact-icon {
-    width: 16px;
-    height: 16px;
-    object-fit: contain;
-    flex-shrink: 0;
-    opacity: 0.9;
-}
-
-.contact-arrow {
-    font-size: var(--text-2xs);
+.contacts .arrow {
+    margin-left: 0.3rem;
     color: var(--text-dim);
-    line-height: 1;
-    transition: transform 0.15s ease, color 0.15s ease;
-}
-
-.contact-link:hover .contact-arrow {
-    color: var(--accent);
-    transform: translate(2px, -2px);
-}
-
-.avatar-container {
-    grid-area: avatar;
-    flex-shrink: 0;
-}
-
-.avatar {
-    display: block;
-    width: 168px;
-    height: 168px;
-    border-radius: var(--radius);
-    object-fit: cover;
-    border: 1px solid var(--line-strong);
-    filter: grayscale(25%);
-    transition: filter 0.4s ease, border-color 0.2s ease;
-}
-
-.avatar-container:hover .avatar {
-    filter: none;
-    border-color: var(--accent-line);
 }
 
 @media (max-width: 768px) {
-    .hero-body {
+    .hero {
         grid-template-columns: minmax(0, 1fr);
         grid-template-areas:
-            'avatar'
+            'portrait'
             'text';
         gap: var(--s-4);
     }
 
-    .avatar {
-        width: 112px;
-        height: 112px;
+    .portrait {
+        width: 96px;
+        height: 96px;
     }
 
-    .hero-text {
-    grid-area: text;
-    min-width: 0;
-}
-
-.hero-name {
+    .hero__name {
         font-size: var(--text-lg);
     }
 }
 
 @media (max-width: 480px) {
-    .hero-contacts .contact-link {
-        flex: 1 1 auto;
-        justify-content: center;
-    }
-
-    .window-tag {
-        display: none;
+    .contacts {
+        gap: 0 1rem;
     }
 }

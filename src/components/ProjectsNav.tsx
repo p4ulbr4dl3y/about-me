@@ -88,7 +88,6 @@ export function ProjectsNav() {
 
   return (
     <nav className="projects-nav" aria-label="Навигация по проектам">
-      <span className="projects-nav__label" aria-hidden="true">// индекс</span>
       <ul className="projects-nav-list" ref={navListRef}>
         {projects.map(project => {
           const isActive = project.id === activeId
@@ -100,7 +99,6 @@ export function ProjectsNav() {
                 onClick={() => handleItemClick(project.id)}
                 aria-current={isActive ? 'location' : undefined}
               >
-                <span className="projects-nav-prefix" aria-hidden="true">❯</span>
                 <span className="projects-nav-title">{project.title}</span>
               </button>
             </li>

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { render, screen, fireEvent } from '@testing-library/react'
+import { render, screen, fireEvent, within } from '@testing-library/react'
 import App from './App'
 import { projects } from './data/projects'
 
@@ -7,7 +7,6 @@ describe('App', () => {
   it('renders all main sections', () => {
     render(<App />)
 
-    expect(screen.getByText(/whoami/)).toBeInTheDocument()
     expect(screen.getByText('Привет! Я Егор :)')).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 1, name: 'Егор Суровцев' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 2, name: 'projects' })).toBeInTheDocument()
@@ -15,14 +14,12 @@ describe('App', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'awards' })).toBeInTheDocument()
   })
 
-  it('renders the header navigation and a persistent call to action', () => {
+  it('keeps a contact path in the footer', () => {
     render(<App />)
 
-    const nav = screen.getByRole('navigation', { name: 'Разделы страницы' })
-    expect(nav.querySelectorAll('a')).toHaveLength(4)
-
-    const cta = screen.getByRole('link', { name: /написать$/ })
-    expect(cta).toHaveAttribute('href', 'https://t.me/p4ulbr4dl3y')
+    const footer = screen.getByRole('contentinfo')
+    const telegram = within(footer).getByRole('link', { name: /telegram/ })
+    expect(telegram).toHaveAttribute('href', 'https://t.me/p4ulbr4dl3y')
   })
 
   it('renders every project title', () => {

@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
 import { LightboxProvider } from './components/LightboxContext'
-import { SiteHeader } from './components/SiteHeader'
 import { Hero } from './components/Hero'
 import { AwardsSection } from './components/AwardsSection'
 import { SkillsSection } from './components/SkillsSection'
@@ -27,8 +26,6 @@ function App() {
       <a className="skip-link" href="#main">
         перейти к содержимому
       </a>
-
-      <SiteHeader />
 
       <main id="main" tabIndex={-1}>
         <RevealSection>

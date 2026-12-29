@@ -10,15 +10,8 @@
 }
 
 .inference-item {
-    background-color: var(--surface-2);
-    border: 1px solid var(--line);
     border-radius: var(--radius);
     overflow: hidden;
-    transition: border-color 0.2s ease;
-}
-
-.inference-item:hover {
-    border-color: var(--accent-line);
 }
 
 .image-wrapper {
@@ -37,63 +30,25 @@
 .image-wrapper:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: -3px;
-    border-radius: calc(var(--radius) - 1px);
 }
 
 .image-skeleton {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-        90deg,
-        var(--surface-2) 0%,
-        var(--surface-3) 50%,
-        var(--surface-2) 100%
-    );
-    background-size: 200% 100%;
-    animation: shimmer 1.6s ease-in-out infinite;
-}
-
-@keyframes shimmer {
-    0% { background-position: 200% 0; }
-    100% { background-position: -200% 0; }
+    background-color: var(--panel);
 }
 
 .image-wrapper img {
     display: block;
     width: 100%;
     height: auto;
-    object-fit: cover;
-}
-
-.demo-badge {
-    position: absolute;
-    left: 0.5rem;
-    bottom: 0.5rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    padding: 0.15rem 0.45rem;
-    font-size: var(--text-2xs);
-    color: var(--accent-ink);
-    background-color: var(--accent);
-    border-radius: 4px;
-    pointer-events: none;
 }
 
 .inference-caption {
-    padding: 0.6rem 0.9rem;
+    padding: 0.5rem 0;
     font-size: var(--text-2xs);
-    color: var(--text-muted);
+    color: var(--text-dim);
     line-height: 1.5;
-    border-top: 1px solid var(--line);
-}
-
-.inference-caption code {
-    padding: 0.1em 0.35em;
-    font-size: 0.9em;
-    color: var(--accent);
-    background-color: var(--surface-3);
-    border-radius: 4px;
 }
 
 /* ---------- Lightbox ---------- */
@@ -105,12 +60,9 @@
     align-items: center;
     justify-content: center;
     padding: clamp(0.75rem, 3vw, 2.5rem);
-    background-color: rgba(7, 8, 9, 0.94);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background-color: rgba(10, 10, 10, 0.96);
     overflow-y: auto;
     overscroll-behavior: contain;
-    animation: lightboxFadeIn 0.2s ease;
 }
 
 .lightbox-modal:focus {
@@ -132,8 +84,7 @@
     width: auto;
     height: auto;
     object-fit: contain;
-    border-radius: var(--radius);
-    border: 1px solid var(--line-strong);
+    border: 1px solid var(--line);
     background-color: #050607;
 }
 
@@ -146,13 +97,6 @@
     margin: 0 auto;
 }
 
-.lightbox-caption code {
-    padding: 0.12em 0.35em;
-    color: var(--accent);
-    background-color: var(--surface-2);
-    border-radius: 4px;
-}
-
 .lightbox-close,
 .lightbox-nav {
     position: absolute;
@@ -161,22 +105,20 @@
     justify-content: center;
     width: var(--tap);
     height: var(--tap);
-    background-color: var(--surface-2);
-    border: 1px solid var(--line-strong);
+    background: none;
+    border: 1px solid var(--line);
     border-radius: var(--radius);
     color: var(--text-muted);
-    font-size: 1.25rem;
+    font-size: 1.125rem;
     line-height: 1;
     cursor: pointer;
-    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
     touch-action: manipulation;
 }
 
 .lightbox-close:hover,
 .lightbox-nav:hover {
-    color: var(--accent);
-    border-color: var(--accent-line);
-    background-color: var(--surface-3);
+    color: var(--text);
+    border-color: var(--text-dim);
 }
 
 .lightbox-close {
@@ -206,11 +148,6 @@
     font-variant-numeric: tabular-nums;
 }
 
-@keyframes lightboxFadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
 @media (max-width: 768px) {
     .lightbox-content {
         max-height: 66vh;
@@ -226,9 +163,4 @@
         bottom: auto;
         top: calc(0.75rem + env(safe-area-inset-top, 0px));
     }
-}
-
-/* Превью всегда в натуральную ширину — ничего не обрезаем */
-.inference-item-full {
-    width: 100%;
 }

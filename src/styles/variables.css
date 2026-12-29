@@ -1,42 +1,28 @@
 /* ========================================
-   Design tokens & base reset
-   Palette: ink + mint + amber (terminal)
-   Contrast pairs verified (WCAG AA)
+   Tokens & base — quiet terminal
+   Palette, type scale, contrast verified
    ======================================== */
 
 :root {
     color-scheme: dark;
 
-    /* Surfaces */
-    --bg: #070809;
-    --surface: #0e1112;
-    --surface-2: #131a1b;
-    --surface-3: #182022;
+    --bg: #0a0a0a;
+    --panel: #0d1117;
 
-    /* Text (bg / surface / surface-2) */
-    --text: #d3dad7;        /* 14.1 / 13.3 / 12.4 */
-    --text-muted: #8e9994;  /* 6.8 / 6.4 / 6.0 — body copy */
-    --text-dim: #74807b;    /* 4.9 / 4.6 / 4.3 — metadata */
+    --text: #c9d1d9;        /* 12.83:1 on bg */
+    --text-muted: #8b949e;  /* 6.44:1 — body copy */
+    --text-dim: #7d8590;    /* 5.31:1 — metadata */
+    --line: #21262d;
+    --accent: #58a6ff;      /* 7.84:1 — links, focus, active only */
+    --accent-ink: #0a0a0a;
 
-    /* Lines */
-    --line: #1e2627;        /* decorative hairlines */
-    --line-strong: #566964; /* 3.4:1 — structural borders */
-
-    /* Accents — one meaning each */
-    --accent: #55e0a3;      /* actions, focus, active state */
-    --accent-ink: #070809;  /* text on accent: 12:1 */
-    --accent-soft: rgba(85, 224, 163, 0.1);
-    --accent-line: rgba(85, 224, 163, 0.42);
-    --warm: #ffb86b;        /* ranks, metrics, emphasis */
-
-    /* Type scale (base 16px) */
-    --text-2xs: 0.8125rem; /* 13px — floor for metadata */
-    --text-xs: 0.875rem;   /* 14px */
-    --text-sm: 0.9375rem;  /* 15px */
-    --text-md: 1rem;       /* 16px — body */
-    --text-lg: 1.25rem;    /* 20px — h2 */
-    --text-xl: 1.75rem;    /* 28px — h1 */
-    --text-2xl: 2.25rem;   /* 36px */
+    /* Type scale, base 16px */
+    --text-2xs: 0.8125rem;
+    --text-xs: 0.875rem;
+    --text-sm: 0.9375rem;
+    --text-md: 1rem;
+    --text-lg: 1.25rem;
+    --text-xl: 1.75rem;
 
     /* Spacing — 8px grid */
     --s-1: 0.5rem;
@@ -47,19 +33,12 @@
     --s-6: 3rem;
     --s-7: 4rem;
 
-    /* Layout */
-    --container: 1120px;
+    --container: 1080px;
     --measure: 68ch;
     --radius: 6px;
-    --radius-lg: 10px;
     --tap: 44px;
-    --header-h: 60px;
 
-    /* Layering */
-    --z-bg: 0;
     --z-content: 1;
-    --z-rail: 20;
-    --z-header: 60;
     --z-float: 80;
     --z-modal: 1000;
 }
@@ -78,7 +57,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: calc(var(--header-h) + 1rem);
+    scroll-padding-top: var(--s-4);
     -webkit-text-size-adjust: 100%;
 }
 
@@ -88,29 +67,23 @@ body {
     font-size: var(--text-md);
     line-height: 1.65;
     overflow-x: clip;
-    position: relative;
     -webkit-font-smoothing: antialiased;
-}
-
-/* Terminal grid, fading out under the fold */
-body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: var(--z-bg);
-    background-image:
-        linear-gradient(to right, rgba(211, 218, 215, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(211, 218, 215, 0.045) 1px, transparent 1px);
-    background-size: 48px 48px;
-    mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 10%, transparent 75%);
-    -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 10%, transparent 75%);
 }
 
 img {
     max-width: 100%;
     height: auto;
     -webkit-user-drag: none;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
 }
 
 ::selection {
@@ -129,7 +102,6 @@ img {
     width: 1px;
     height: 1px;
     margin: -1px;
-    padding: 0;
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
@@ -141,22 +113,18 @@ img {
     left: var(--s-3);
     top: var(--s-3);
     z-index: calc(var(--z-modal) + 1);
-    transform: translateY(-150%);
+    transform: translateY(-200%);
+    padding: var(--s-1) var(--s-2);
     background-color: var(--accent);
     color: var(--accent-ink);
-    padding: var(--s-1) var(--s-3);
-    border-radius: var(--radius);
-    font-size: var(--text-sm);
-    text-decoration: none;
-    transition: transform 0.15s ease;
+    border-radius: 4px;
+    font-size: var(--text-xs);
 }
 
 .skip-link:focus-visible {
-    transform: translateY(0);
-    outline-offset: 3px;
+    transform: none;
 }
 
-/* Scrollbar */
 ::-webkit-scrollbar {
     width: 10px;
     height: 10px;
@@ -167,16 +135,15 @@ img {
 }
 
 ::-webkit-scrollbar-thumb {
-    background: var(--line-strong);
+    background: #30363d;
     border-radius: 5px;
     border: 2px solid var(--bg);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--text-dim);
+    background: #484f58;
 }
 
-/* Global motion guard — every animation honours the preference */
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;

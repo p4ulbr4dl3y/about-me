@@ -4,7 +4,9 @@ This file provides guidance to AI coding agents when working with code in this r
 
 ## Project Overview
 
-Personal portfolio with a terminal aesthetic. Content is in Russian. Single-page scrollable layout: sticky status-bar header → Hero (`whoami`) → Awards (certificates in a lightbox) → Skills (static grouped chips) → Projects (reading column + sticky index rail) → footer CTA.
+Personal portfolio with a terminal aesthetic. Content is in Russian. Single-page scrollable layout: Hero (name, role, bio, contacts) → Awards (certificates open in a lightbox) → Skills (three plain grouped rows) → Projects (reading column + index rail) → footer with contacts.
+
+House rule: **no decoration for decoration's sake**. Flat surfaces, one accent (`--accent`) reserved for links/focus/active state, no glyph set (no `//`, `❯`, badges, chrome bars), no autoplaying motion. If a change adds a new visual device, justify it in `DESIGN_REVIEW.md` instead of shipping it.
 
 Design rules live in `DESIGN_REVIEW.md` — read it before changing anything visual.
 
@@ -26,7 +28,7 @@ Design rules live in `DESIGN_REVIEW.md` — read it before changing anything vis
 - State: React Context for the lightbox (`LightboxContext.tsx`, holds a gallery + index for ‹ › paging), component-local state elsewhere.
 - Motion: CSS transitions + IntersectionObserver reveals (`RevealSection`). Every animation is disabled by the global `prefers-reduced-motion` guard; JS smooth-scroll goes through `src/utils/motion.ts`.
 
-**Styling**: all tokens (colors, type scale, spacing, z-index, `--tap: 44px`, `--measure: 68ch`) are declared once in `src/styles/variables.css`. Components must use tokens — raw hex/rgba outside `variables.css` is a bug. Contrast pairs were verified (WCAG AA): don't add new text colors without checking.
+**Styling**: all tokens (colors, type scale 13→28px, spacing, `--tap: 44px`, `--measure: 68ch`) are declared once in `src/styles/variables.css`. Components must use tokens — raw hex/rgba outside `variables.css` is a bug. Contrast pairs were verified (WCAG AA): don't add new text colors without checking.
 
 **Assets**: `src/utils/resolveAsset.ts` resolves paths against Vite's `BASE_URL` (`/about-me/` in prod, `/` in dev). Public files live in `public/assets/`.
 - Animated demo webp files are large; each has a `*-poster.webp` first frame that renders inline (`poster` in `projects.ts`), the animation loads only when the lightbox opens. Never autoplay them inline.

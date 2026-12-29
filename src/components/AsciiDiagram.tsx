@@ -64,27 +64,25 @@ export function AsciiDiagram({ file, title }: AsciiDiagramProps) {
         onClick={() => setVisible(v => !v)}
         aria-expanded={visible}
       >
-        <span className="diagram-title">{title}</span>
-        <span className="diagram-toggle-state" aria-hidden="true">
-          {visible ? 'скрыть' : 'показать'}
+        <span>{title}</span>
+        <span className="diagram-state" aria-hidden="true">
+          {visible ? '−' : '+'}
         </span>
       </button>
 
       {visible && (
         <div className="ascii-diagram-content">
-          <div className="ascii-diagram-toolbar">
-            <button
-              ref={expandBtnRef}
-              type="button"
-              className="diagram-expand"
-              onClick={() => setExpanded(true)}
-            >
-              развернуть
-            </button>
-          </div>
           <pre tabIndex={0} aria-label={`Схема ${diagramTitle}`}>
             {loaded ? content : 'Загрузка…'}
           </pre>
+          <button
+            ref={expandBtnRef}
+            type="button"
+            className="diagram-expand"
+            onClick={() => setExpanded(true)}
+          >
+            развернуть
+          </button>
         </div>
       )}
 
@@ -100,7 +98,7 @@ export function AsciiDiagram({ file, title }: AsciiDiagramProps) {
         >
           <div className="diagram-panel">
             <div className="diagram-panel__bar">
-              <code>{diagramTitle}</code>
+              <span>{diagramTitle}</span>
               <button
                 ref={closeBtnRef}
                 type="button"

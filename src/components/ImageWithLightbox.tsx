@@ -27,7 +27,6 @@ export function ImageWithLightbox({
   src,
   alt,
   caption,
-  fullWidth,
   width,
   height,
   poster,
@@ -49,7 +48,7 @@ export function ImageWithLightbox({
   }
 
   return (
-    <div className={`inference-item${fullWidth ? ' inference-item-full' : ''}`}>
+    <div className="inference-item">
       <button
         type="button"
         className="image-wrapper"
@@ -67,11 +66,6 @@ export function ImageWithLightbox({
           onLoad={() => setLoaded(true)}
           style={{ opacity: loaded ? 1 : 0, transition: 'opacity 0.3s ease' }}
         />
-        {poster && (
-          <span className="demo-badge" aria-hidden="true">
-            ▶ demo
-          </span>
-        )}
       </button>
       {caption && <div className="inference-caption">{caption}</div>}
     </div>

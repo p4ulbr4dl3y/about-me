@@ -4,37 +4,35 @@
 
 .scroll-top-btn {
     position: fixed;
-    bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
-    right: calc(1.25rem + env(safe-area-inset-right, 0px));
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    right: calc(1rem + env(safe-area-inset-right, 0px));
     z-index: var(--z-float);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: var(--tap);
     height: var(--tap);
+    background-color: var(--bg);
+    border: 1px solid var(--line);
     border-radius: var(--radius);
-    background-color: var(--surface-2);
-    border: 1px solid var(--line-strong);
-    color: var(--text-muted);
+    color: var(--text-dim);
     cursor: pointer;
     opacity: 0;
-    transform: translateY(12px);
     pointer-events: none;
-    transition: opacity 0.2s ease, transform 0.2s ease, color 0.15s ease, border-color 0.15s ease;
+    transition: opacity 0.2s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .scroll-top-btn.visible {
     opacity: 1;
-    transform: none;
     pointer-events: auto;
 }
 
 .scroll-top-btn:hover {
-    color: var(--accent);
-    border-color: var(--accent-line);
+    color: var(--text);
+    border-color: var(--text-dim);
 }
 
 .scroll-top-btn svg {
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
 }

@@ -1,53 +1,39 @@
 /* ========================================
-   Projects navigation rail (desktop)
-   Sticky horizontal chips (<= 960px)
+   Project index
+   Desktop: sticky rail · Mobile: chips row
    ======================================== */
 
 .projects-nav {
     position: sticky;
-    top: calc(var(--header-h) + var(--s-4));
-    width: 232px;
-    max-height: calc(100vh - var(--header-h) - var(--s-6));
+    top: var(--s-4);
+    width: 200px;
+    max-height: calc(100vh - var(--s-6));
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding-bottom: var(--s-2);
-    z-index: var(--z-rail);
-}
-
-.projects-nav__label {
-    display: block;
-    font-size: var(--text-2xs);
-    color: var(--text-dim);
-    margin-bottom: var(--s-2);
-    padding-left: 0.85rem;
 }
 
 .projects-nav-list {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 1px;
+    gap: 0.1rem;
     border-left: 1px solid var(--line);
-    padding-left: 0.5rem;
+    padding-left: var(--s-2);
 }
 
 .projects-nav-link {
     display: flex;
-    align-items: center;
-    gap: 0.4rem;
     width: 100%;
-    min-height: 32px;
-    padding: 0.3rem 0.35rem;
+    min-height: 28px;
+    padding: 0.2rem 0;
     background: none;
     border: none;
-    border-radius: 0 4px 4px 0;
     color: var(--text-dim);
     font: inherit;
     font-size: var(--text-xs);
-    line-height: 1.4;
     text-align: left;
     cursor: pointer;
-    transition: color 0.15s ease, background-color 0.15s ease;
+    transition: color 0.15s ease;
 }
 
 .projects-nav-title {
@@ -56,31 +42,11 @@
     white-space: nowrap;
 }
 
-.projects-nav-prefix {
-    flex-shrink: 0;
-    width: 0.7rem;
-    font-size: var(--text-2xs);
-    color: transparent;
-    transition: color 0.15s ease;
-}
-
-@media (hover: hover) {
-    .projects-nav-link:hover {
-        color: var(--text);
-        background-color: var(--surface-2);
-    }
-
-    .projects-nav-link:hover .projects-nav-prefix {
-        color: var(--text-dim);
-    }
+.projects-nav-link:hover {
+    color: var(--text-muted);
 }
 
 .projects-nav-link.active {
-    color: var(--accent);
-    background-color: var(--accent-soft);
-}
-
-.projects-nav-link.active .projects-nav-prefix {
     color: var(--accent);
 }
 
@@ -88,31 +54,23 @@
     outline-offset: -2px;
 }
 
-/* ---------- Mobile: sticky chips ---------- */
-@media (max-width: 960px) {
+@media (max-width: 900px) {
     .projects-nav {
-        order: -1;
-        top: var(--header-h);
+        top: 0;
         width: auto;
         max-height: none;
         overflow: visible;
-        background-color: rgba(7, 8, 9, 0.92);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border-bottom: 1px solid var(--line);
         margin-inline: calc(var(--s-4) * -1);
-        padding: 0.6rem 0;
-    }
-
-    .projects-nav__label {
-        display: none;
+        padding: 0.5rem var(--s-4);
+        background-color: var(--bg);
+        border-bottom: 1px solid var(--line);
     }
 
     .projects-nav-list {
         flex-direction: row;
+        gap: 1rem;
         border-left: none;
-        padding: 0 var(--s-4);
-        gap: 0.4rem;
+        padding-left: 0;
         overflow-x: auto;
         overscroll-behavior-x: contain;
         scrollbar-width: none;
@@ -126,22 +84,11 @@
     .projects-nav-link {
         width: auto;
         min-height: var(--tap);
-        padding: 0 0.8rem;
-        background-color: var(--surface-2);
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        color: var(--text-muted);
         font-size: var(--text-2xs);
         white-space: nowrap;
     }
 
     .projects-nav-link.active {
-        border-color: var(--accent-line);
-        background-color: var(--accent-soft);
         color: var(--accent);
-    }
-
-    .projects-nav-prefix {
-        display: none;
     }
 }
