@@ -1,5 +1,9 @@
 export interface ProjectImage {
   src: string
+  /** Первый кадр для анимированных демо: показывается вместо автозапуска */
+  poster?: string
+  width?: number
+  height?: number
   alt: string
   fullWidth?: boolean
 }
@@ -32,9 +36,9 @@ export const projects: Project[] = [
       'Интерфейс на React 19 и Leaflet: карта запасов, сплит-скрин сравнения снимков, песочница сценариев и попиксельный инспектор. Бэкенд — FastAPI с экспортом верификационного PDF под SHA-256, пакетные прогоны через CLI и весь стенд в Docker.',
     ],
     images: [
-      { src: '/assets/geo-carbon-mrv/demo1.webp', alt: 'Сравнение снимков Sentinel-2 до и после воздействия со слоем dNBR', fullWidth: true },
-      { src: '/assets/geo-carbon-mrv/demo2.webp', alt: 'Карта запасов и нарушений полога с попиксельным инспектором', fullWidth: true },
-      { src: '/assets/geo-carbon-mrv/demo3.webp', alt: 'Блок MRV: углеродный баланс, интервал неопределенности и динамика запасов', fullWidth: true },
+      { src: '/assets/geo-carbon-mrv/demo1.webp', width: 1920, height: 1070, alt: 'Сравнение снимков Sentinel-2 до и после воздействия со слоем dNBR', fullWidth: true },
+      { src: '/assets/geo-carbon-mrv/demo2.webp', width: 1920, height: 1070, alt: 'Карта запасов и нарушений полога с попиксельным инспектором', fullWidth: true },
+      { src: '/assets/geo-carbon-mrv/demo3.webp', width: 1920, height: 1070, alt: 'Блок MRV: углеродный баланс, интервал неопределенности и динамика запасов', fullWidth: true },
     ],
   },
   {
@@ -51,8 +55,8 @@ export const projects: Project[] = [
       { file: 'infrared-fusion.txt', title: 'infrared_fusion.txt' },
     ],
     images: [
-      { src: '/assets/colreg/original_result_no_expansion.webp', alt: 'Детекция в ИК спектре' },
-      { src: '/assets/colreg/photo_result_nuc_at_2.5.webp', alt: 'Детекция в RGB спектре' },
+      { src: '/assets/colreg/original_result_no_expansion.webp', width: 1280, height: 1024, alt: 'Детекция в ИК спектре' },
+      { src: '/assets/colreg/photo_result_nuc_at_2.5.webp', width: 1920, height: 1280, alt: 'Детекция в RGB спектре' },
     ],
   },
   {
@@ -65,8 +69,8 @@ export const projects: Project[] = [
       'Вся система спроектирована под жесткую экономию токенов: логика работы минимизирует число ходов LLM, отсекает холостые вызовы и не раздувает контекст. Внутри оркестрация субагентов, протокол MCP, скиллы и автоматические Git-чекпоинты для быстрого отката правок.',
     ],
     images: [
-      { src: '/assets/johnston/demo1.webp', alt: 'Johnston — оркестрация субагентов и выполнение плана', fullWidth: true },
-      { src: '/assets/johnston/demo2.webp', alt: 'Johnston — встроенный просмотр диффов изменений', fullWidth: true },
+      { src: '/assets/johnston/demo1.webp', width: 1920, height: 1197, alt: 'Johnston — оркестрация субагентов и выполнение плана', fullWidth: true },
+      { src: '/assets/johnston/demo2.webp', width: 1920, height: 1197, alt: 'Johnston — встроенный просмотр диффов изменений', fullWidth: true },
     ],
   },
   {
@@ -79,8 +83,8 @@ export const projects: Project[] = [
       'Все крутится локально, данные не уходят в облако. Готовый датасет сразу экспортируется в форматы YOLO и COCO.',
     ],
     images: [
-      { src: '/assets/autoboxer/demo1.webp', alt: 'Autoboxer — пакетная разметка датасета', fullWidth: true },
-      { src: '/assets/autoboxer/demo2.webp', alt: 'Autoboxer — интерактивный канвас-редактор', fullWidth: true },
+      { src: '/assets/autoboxer/demo1.webp', width: 1920, height: 1076, alt: 'Autoboxer — пакетная разметка датасета', fullWidth: true },
+      { src: '/assets/autoboxer/demo2.webp', width: 1920, height: 1076, alt: 'Autoboxer — интерактивный канвас-редактор', fullWidth: true },
     ],
   },
   {
@@ -108,7 +112,7 @@ export const projects: Project[] = [
       'Для работы сделал веб-интерфейс: общаешься с ассистентом в чате и сразу видишь готовую схему на экране.',
     ],
     images: [
-      { src: '/assets/text2circuit/demo.webp', alt: 'Интерактивный ИИ-ассистент для проектирования электрических схем', fullWidth: true },
+      { src: '/assets/text2circuit/demo.webp', width: 800, height: 464, poster: '/assets/text2circuit/demo-poster.webp', alt: 'Интерактивный ИИ-ассистент для проектирования электрических схем', fullWidth: true },
     ],
   },
   {
@@ -123,7 +127,7 @@ export const projects: Project[] = [
       { file: 'lego-minifig-pipeline.txt', title: 'pipeline.txt' },
     ],
     images: [
-      { src: '/assets/lego-minifig/demo.webp', alt: 'Интерфейс системы идентификации LEGO-минифигур' },
+      { src: '/assets/lego-minifig/demo.webp', width: 1148, height: 530, alt: 'Интерфейс системы идентификации LEGO-минифигур' },
     ],
   },
   {
@@ -138,7 +142,7 @@ export const projects: Project[] = [
       { file: 'cellsistant-react-loop.txt', title: 'react_loop.txt' },
     ],
     images: [
-      { src: '/assets/cellsistant/demo.webp', alt: 'Cellsistant - демонстрация работы агента', fullWidth: true },
+      { src: '/assets/cellsistant/demo.webp', width: 1600, height: 831, poster: '/assets/cellsistant/demo-poster.webp', alt: 'Cellsistant - демонстрация работы агента', fullWidth: true },
     ],
   },
   {
@@ -151,7 +155,7 @@ export const projects: Project[] = [
       'Веса квантовал в GGUF q4_k_m: модель весит меньше двух гигабайт и быстро инферится на обычном процессоре без видеокарты.',
     ],
     images: [
-      { src: '/assets/chart-expert/demo.webp', alt: 'Chart Expert - пример анализа графика' },
+      { src: '/assets/chart-expert/demo.webp', width: 1920, height: 1013, alt: 'Chart Expert - пример анализа графика' },
     ],
   },
   {
@@ -167,7 +171,7 @@ export const projects: Project[] = [
       { file: 'ds-factory-structure.txt', title: 'data_generation.txt' },
     ],
     images: [
-      { src: '/assets/datascience-expert/demo.webp', alt: 'DataScience Expert - демонстрация работы модели', fullWidth: true },
+      { src: '/assets/datascience-expert/demo.webp', width: 800, height: 661, poster: '/assets/datascience-expert/demo-poster.webp', alt: 'DataScience Expert - демонстрация работы модели', fullWidth: true },
     ],
   },
   {
@@ -197,7 +201,7 @@ export const projects: Project[] = [
       { file: 'ais-anomaly-architecture.txt', title: 'architecture.txt' },
     ],
     images: [
-      { src: '/assets/ais-anomaly/demo.webp', alt: 'AIS Anomaly Detection - результаты анализа' },
+      { src: '/assets/ais-anomaly/demo.webp', width: 1920, height: 720, alt: 'AIS Anomaly Detection - результаты анализа' },
     ],
   },
   {
@@ -213,7 +217,7 @@ export const projects: Project[] = [
       { file: 'colreg-expert-architecture.txt', title: 'architecture.txt' },
     ],
     images: [
-      { src: '/assets/colreg-expert/demo.webp', alt: 'Colreg Expert System — интерфейс экспертной системы' },
+      { src: '/assets/colreg-expert/demo.webp', width: 1920, height: 1113, alt: 'Colreg Expert System — интерфейс экспертной системы' },
     ],
   },
   {
@@ -226,7 +230,7 @@ export const projects: Project[] = [
       'Для работы сделал веб-интерфейс: в no-code конструкторе собираешь схему нужных полей, загружаешь файл и на лету получаешь заполненную структуру.',
     ],
     images: [
-      { src: '/assets/doc2json/demo.webp', alt: 'Интерфейс системы извлечения структурированных данных doc2json', fullWidth: true },
+      { src: '/assets/doc2json/demo.webp', width: 1600, height: 933, poster: '/assets/doc2json/demo-poster.webp', alt: 'Интерфейс системы извлечения структурированных данных doc2json', fullWidth: true },
     ],
   },
 ]
