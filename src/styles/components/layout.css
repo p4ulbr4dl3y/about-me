@@ -19,7 +19,12 @@ main {
     padding: clamp(3.5rem, 7vw, 6rem) 0 0;
 }
 
-.section:last-of-type {
+/* Первая секция ближе к header, последняя получает нижний отступ */
+.reveal-section:first-of-type .section {
+    padding-top: clamp(2rem, 4vw, 3rem);
+}
+
+main > .reveal-section:last-child .section {
     padding-bottom: clamp(3rem, 6vw, 5rem);
 }
 
