@@ -3,12 +3,11 @@ import { useEffect, useRef, type ReactNode } from 'react'
 interface RevealSectionProps {
   children: ReactNode
   className?: string
-  id?: string
   delay?: number
 }
 
-export function RevealSection({ children, className = '', id, delay = 0 }: RevealSectionProps) {
-  const ref = useRef<HTMLElement>(null)
+export function RevealSection({ children, className = '', delay = 0 }: RevealSectionProps) {
+  const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const el = ref.current
@@ -17,13 +16,13 @@ export function RevealSection({ children, className = '', id, delay = 0 }: Revea
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setTimeout(() => {
+          window.setTimeout(() => {
             el.classList.add('visible')
           }, delay)
           observer.unobserve(el)
         }
       },
-      { threshold: 0.01, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.01, rootMargin: '0px 0px -40px 0px' },
     )
 
     observer.observe(el)
@@ -31,8 +30,8 @@ export function RevealSection({ children, className = '', id, delay = 0 }: Revea
   }, [delay])
 
   return (
-    <section ref={ref} className={`reveal-section ${className}`} id={id}>
+    <div ref={ref} className={`reveal-section ${className}`.trim()}>
       {children}
-    </section>
+    </div>
   )
 }

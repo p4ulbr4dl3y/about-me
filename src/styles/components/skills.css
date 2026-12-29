@@ -1,123 +1,83 @@
 /* ========================================
-   Skills Section
+   Skills — static, grouped, scannable
+   (no auto-scrolling marquee: WCAG 2.2.2)
    ======================================== */
 
-.skills-content {
-    max-width: 900px;
-    width: 100%;
-    margin: 0 auto;
+.skills-groups {
+    display: grid;
+    gap: var(--s-4);
 }
 
-.skills-card {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
+.skill-group {
+    display: grid;
+    grid-template-columns: 132px minmax(0, 1fr);
+    align-items: start;
+    gap: var(--s-3);
+    padding-bottom: var(--s-4);
+    border-bottom: 1px solid var(--line);
 }
 
-.marquee-container {
-    width: 100%;
-    position: relative;
+.skill-group:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.skill-group__label {
+    font-size: var(--text-2xs);
+    font-weight: 400;
+    color: var(--text-dim);
+    padding-top: 0.45rem;
+    letter-spacing: 0.02em;
+}
+
+.skill-group__label::before {
+    content: '> ';
+    color: var(--accent);
+    opacity: 0.7;
+}
+
+.skill-list {
     display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    overflow: hidden;
-    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-    padding: 1.5rem 0;
-    -webkit-user-select: none;
-    user-select: none;
-    -webkit-touch-callout: none;
-}
-
-@media (hover: hover) {
-    .marquee-container:hover .track-left,
-    .marquee-container:hover .track-right {
-        animation-play-state: paused;
-    }
-}
-
-.marquee-row {
-    display: flex;
-    width: 100%;
-    overflow: hidden;
-}
-
-.marquee-track {
-    display: flex;
-    width: max-content;
-}
-
-.marquee-content {
-    display: flex;
-    gap: 1rem;
-    padding-right: 1rem;
-}
-
-.track-left {
-    animation: scroll-left 40s linear infinite;
-}
-
-.track-right {
-    animation: scroll-right 40s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .track-left,
-    .track-right {
-        animation: none;
-    }
-    .marquee-container {
-        mask-image: none;
-        -webkit-mask-image: none;
-        pointer-events: auto;
-        user-select: auto;
-    }
-    .marquee-row {
-        overflow-x: auto;
-        scrollbar-width: thin;
-        -webkit-overflow-scrolling: touch;
-    }
-}
-
-@keyframes scroll-left {
-    to { transform: translateX(-50%); }
-}
-
-@keyframes scroll-right {
-    from { transform: translateX(-50%); }
-    to { transform: translateX(0); }
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
 }
 
 .skill-card {
-    background-color: var(--muted);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 0.5rem 1rem;
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
     gap: 0.5rem;
+    min-height: 34px;
+    padding: 0.3rem 0.7rem;
+    background-color: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
     white-space: nowrap;
-    font-size: 0.85rem;
-    cursor: default;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
-    -webkit-user-select: none;
-    user-select: none;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
 }
 
 .skill-card:hover {
-    border-color: var(--accent);
-    background-color: rgba(88, 166, 255, 0.08);
+    border-color: var(--accent-line);
+    color: var(--text);
+    background-color: var(--surface-3);
 }
 
 .skill-card img {
-    width: 22px;
-    height: 22px;
+    width: 18px;
+    height: 18px;
     object-fit: contain;
-    pointer-events: none;
-    -webkit-touch-callout: none;
-    -webkit-user-drag: none;
-    user-select: none;
+    flex-shrink: 0;
 }
 
+@media (max-width: 640px) {
+    .skill-group {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.5rem;
+    }
+
+    .skill-group__label {
+        padding-top: 0;
+    }
+}

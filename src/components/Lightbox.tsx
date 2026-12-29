@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { useLightbox } from './useLightbox'
 
 export function Lightbox() {
-  const { isOpen, src, alt, caption, closeLightbox } = useLightbox()
+  const { isOpen, src, alt, caption, index, count, goNext, goPrev, closeLightbox } = useLightbox()
   const modalRef = useRef<HTMLDivElement>(null)
   const closeBtnRef = useRef<HTMLButtonElement>(null)
   const previousFocusRef = useRef<HTMLElement | null>(null)
@@ -12,6 +12,14 @@ export function Lightbox() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         closeLightbox()
+        return
+      }
+      if (count > 1 && e.key === 'ArrowRight') {
+        goNext()
+        return
+      }
+      if (count > 1 && e.key === 'ArrowLeft') {
+        goPrev()
         return
       }
       if (e.key !== 'Tab' || !modalRef.current) return
@@ -32,12 +40,12 @@ export function Lightbox() {
     }
     document.addEventListener('keydown', handleKeyDown)
     return () => document.removeEventListener('keydown', handleKeyDown)
-  }, [isOpen, closeLightbox])
+  }, [isOpen, closeLightbox, count, goNext, goPrev])
 
   useEffect(() => {
     if (!isOpen) return
     previousFocusRef.current = document.activeElement as HTMLElement | null
-    modalRef.current?.focus()
+    closeBtnRef.current?.focus()
     return () => {
       previousFocusRef.current?.focus({ preventScroll: true })
     }
@@ -85,7 +93,7 @@ export function Lightbox() {
       role="dialog"
       aria-modal="true"
       aria-label={alt || 'Просмотр изображения'}
-      onClick={(e) => {
+      onClick={e => {
         if (e.target === e.currentTarget) handleClose(e)
       }}
       onTouchStart={handleBackdropTouchStart}
@@ -96,7 +104,7 @@ export function Lightbox() {
         type="button"
         className="lightbox-close"
         onClick={handleClose}
-        onTouchEnd={(e) => {
+        onTouchEnd={e => {
           e.preventDefault()
           e.stopPropagation()
           handleClose(e)
@@ -105,8 +113,35 @@ export function Lightbox() {
       >
         &times;
       </button>
-      <img className="lightbox-content" src={src} alt={alt} />
-      {caption && <div className="lightbox-caption">{caption}</div>}
+
+      {count > 1 && (
+        <>
+          <button
+            type="button"
+            className="lightbox-nav lightbox-nav--prev"
+            onClick={goPrev}
+            aria-label="Предыдущее изображение"
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            className="lightbox-nav lightbox-nav--next"
+            onClick={goNext}
+            aria-label="Следующее изображение"
+          >
+            ›
+          </button>
+          <p className="lightbox-counter" aria-hidden="true">
+            {index + 1} / {count}
+          </p>
+        </>
+      )}
+
+      <figure className="lightbox-figure">
+        <img className="lightbox-content" src={src} alt={alt} />
+        {caption && <figcaption className="lightbox-caption">{caption}</figcaption>}
+      </figure>
     </div>
   )
 }

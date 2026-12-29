@@ -6,33 +6,31 @@ export function AwardsSection() {
   const { openLightbox } = useLightbox()
 
   return (
-    <section className="awards-section" id="awards">
-      <div className="awards-content">
-        <h2 className="section-title">awards</h2>
+    <section className="section awards-section" id="awards" aria-labelledby="awards-title">
+      <div className="container">
+        <div className="section-head">
+          <h2 className="section-title" id="awards-title">
+            <span className="sigil" aria-hidden="true">//</span>awards
+          </h2>
+          <p className="section-meta">{awards.length} подтверждений · 2025–2026</p>
+        </div>
 
         <div className="awards-card">
           <div className="awards-list">
-            {awards.map((award) => (
+            {awards.map(award => (
               <button
                 key={award.id}
                 type="button"
                 className="award-row"
                 onClick={() =>
-                  openLightbox(
-                    resolveAsset(award.certificateSrc),
-                    award.certificateAlt,
-                  )
+                  openLightbox(resolveAsset(award.certificateSrc), award.certificateAlt)
                 }
-                aria-label={`Открыть скан: ${award.title}`}
               >
                 <span className="award-year">{award.year}</span>
-                <span className="award-rank">
-                  <span className="award-bracket">[</span>
-                  {award.rank}
-                  <span className="award-bracket">]</span>
-                </span>
+                <span className="award-rank">{award.rank}</span>
                 <span className="award-title">{award.title}</span>
                 <span className="award-arrow" aria-hidden="true">↗</span>
+                <span className="visually-hidden">— открыть скан диплома</span>
               </button>
             ))}
           </div>

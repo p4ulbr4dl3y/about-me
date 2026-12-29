@@ -7,20 +7,23 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
+  const gallery = project.images ?? []
+
   return (
-    <div className="project-card" id={project.id}>
+    <article className="project-card" id={project.id} aria-labelledby={`${project.id}-title`}>
       <div className="project-header">
-        <div className="project-title-area">
-          <h3>{project.title}</h3>
-        </div>
+        <h3 className="project-title" id={`${project.id}-title`}>
+          <span className="caret" aria-hidden="true">❯</span>
+          <span>{project.title}</span>
+        </h3>
         {project.tags && project.tags.length > 0 && (
-          <div className="project-tags">
+          <ul className="project-tags" aria-label="Стек проекта">
             {project.tags.map(tag => (
-              <span key={tag} className="project-tag">
-                <span className="project-tag-hash">#</span>{tag}
-              </span>
+              <li key={tag} className="project-tag">
+                {tag}
+              </li>
             ))}
-          </div>
+          </ul>
         )}
       </div>
 
@@ -39,18 +42,23 @@ export function ProjectCard({ project }: ProjectCardProps) {
         ))}
 
         {project.images && project.images.length > 0 && (
-          <div className={`inference-gallery ${project.images.length > 1 && !project.images[0].fullWidth ? 'inference-gallery-grid' : ''}`}>
-            {project.images.map(image => (
+          <div className="inference-gallery">
+            {project.images.map((image, index) => (
               <ImageWithLightbox
                 key={image.src}
                 src={image.src}
                 alt={image.alt}
+                width={image.width}
+                height={image.height}
+                poster={image.poster}
                 fullWidth={image.fullWidth}
+                gallery={gallery}
+                index={index}
               />
             ))}
           </div>
         )}
       </div>
-    </div>
+    </article>
   )
 }

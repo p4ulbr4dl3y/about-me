@@ -1,11 +1,13 @@
 /* ========================================
-   Portfolio Theme - Terminal Style
+   Terminal theme — entry point
+   Order matters: tokens → layout → components
    ======================================== */
 
 @import './fonts.css';
 @import './variables.css';
 @import './components/layout.css';
 @import './components/terminal.css';
+@import './components/header.css';
 @import './components/hero.css';
 @import './components/awards.css';
 @import './components/skills.css';
@@ -13,4 +15,5 @@
 @import './components/projects-nav.css';
 @import './components/ascii-diagram.css';
 @import './components/lightbox.css';
+@import './components/footer.css';
 @import './components/scroll-to-top.css';

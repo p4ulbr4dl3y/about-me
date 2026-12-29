@@ -1,60 +1,68 @@
 /* ========================================
-   Main Content & Layout
+   Layout: container, sections, reveal
    ======================================== */
 
 main {
     position: relative;
-    z-index: 1;
-    max-width: 1280px;
+    z-index: var(--z-content);
+    padding-top: var(--header-h);
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container);
     margin: 0 auto;
-    padding: 0;
+    padding-inline: var(--s-4);
+}
+
+.section {
+    padding: clamp(3.5rem, 7vw, 6rem) 0 0;
+}
+
+.section:last-of-type {
+    padding-bottom: clamp(3rem, 6vw, 5rem);
 }
 
 .hero-section,
+.awards-section,
 .skills-section,
 .projects-section {
-    padding: 5rem 2rem 4rem;
+    scroll-margin-top: var(--header-h);
 }
 
+/* Reveal on scroll */
 .reveal-section {
     opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1),
-                transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateY(24px);
+    transition:
+        opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal-section.visible {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
     .reveal-section {
         opacity: 1 !important;
         transform: none !important;
-        transition: none !important;
     }
 }
 
 @media (max-width: 768px) {
-    .hero-section,
-    .skills-section,
-    .projects-section {
-        padding: 3.5rem 1.25rem 2.5rem;
+    :root {
+        --s-4: 1.25rem;
     }
 
-    .scroll-top-btn {
-        bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
-        right: calc(1.5rem + env(safe-area-inset-right, 0px));
-        width: 40px;
-        height: 40px;
+    .section {
+        padding-top: 3rem;
     }
 }
 
 @media (max-width: 480px) {
-    .hero-section,
-    .skills-section,
-    .projects-section {
-        padding: 2.75rem 0.85rem 2rem;
+    :root {
+        --s-4: 1rem;
     }
 }

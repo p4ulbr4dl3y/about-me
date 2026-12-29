@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { projects } from '../data/projects'
+import { scrollBehavior } from '../utils/motion'
 
 export function ProjectsNav() {
   const [activeId, setActiveId] = useState<string>(projects[0]?.id || '')
@@ -20,14 +21,11 @@ export function ProjectsNav() {
             return
           }
           let current = projects[0]?.id || ''
-          const navOffset = window.innerWidth <= 960 ? 90 : 160
-          for (const p of projects) {
-            const el = document.getElementById(p.id)
-            if (el) {
-              const elRect = el.getBoundingClientRect()
-              if (elRect.top <= navOffset) {
-                current = p.id
-              }
+          const navOffset = window.innerWidth <= 960 ? 150 : 180
+          for (const project of projects) {
+            const el = document.getElementById(project.id)
+            if (el && el.getBoundingClientRect().top <= navOffset) {
+              current = project.id
             }
           }
           setActiveId(current)
@@ -50,7 +48,7 @@ export function ProjectsNav() {
 
   const isInitialMount = useRef(true)
 
-  // Auto-scroll horizontal chips on mobile when activeId changes (without scrolling window)
+  // Keep the active chip in view on mobile without scrolling the page
   useEffect(() => {
     if (isInitialMount.current) {
       isInitialMount.current = false
@@ -68,7 +66,7 @@ export function ProjectsNav() {
     const targetScrollLeft =
       list.scrollLeft + (btnRect.left - listRect.left) - listRect.width / 2 + btnRect.width / 2
 
-    list.scrollTo({ left: targetScrollLeft, behavior: 'smooth' })
+    list.scrollTo({ left: targetScrollLeft, behavior: scrollBehavior() })
   }, [activeId])
 
   const handleItemClick = useCallback((id: string) => {
@@ -77,7 +75,8 @@ export function ProjectsNav() {
     isProgrammaticScroll.current = true
     setActiveId(id)
 
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    el.scrollIntoView({ behavior: scrollBehavior(), block: 'start' })
+    window.history.replaceState(null, '', `#${id}`)
 
     if (scrollTimeout.current !== null) {
       window.clearTimeout(scrollTimeout.current)
@@ -89,7 +88,7 @@ export function ProjectsNav() {
 
   return (
     <nav className="projects-nav" aria-label="Навигация по проектам">
-      <div className="projects-nav-header">// projects</div>
+      <span className="projects-nav__label" aria-hidden="true">// индекс</span>
       <ul className="projects-nav-list" ref={navListRef}>
         {projects.map(project => {
           const isActive = project.id === activeId
@@ -99,9 +98,9 @@ export function ProjectsNav() {
                 type="button"
                 className={`projects-nav-link ${isActive ? 'active' : ''}`}
                 onClick={() => handleItemClick(project.id)}
-                aria-current={isActive ? 'true' : undefined}
+                aria-current={isActive ? 'location' : undefined}
               >
-                <span className="projects-nav-prefix">{isActive ? '❯' : '·'}</span>
+                <span className="projects-nav-prefix" aria-hidden="true">❯</span>
                 <span className="projects-nav-title">{project.title}</span>
               </button>
             </li>

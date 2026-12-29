@@ -4,9 +4,14 @@ import { ProjectsNav } from './ProjectsNav'
 
 export function ProjectsSection() {
   return (
-    <section className="projects-section" id="projects">
-      <div className="projects-content">
-        <h2 className="section-title">projects</h2>
+    <section className="section projects-section" id="projects" aria-labelledby="projects-title">
+      <div className="container">
+        <div className="section-head">
+          <h2 className="section-title" id="projects-title">
+            <span className="sigil" aria-hidden="true">//</span>projects
+          </h2>
+          <p className="section-meta">{projects.length} проектов · 2023–2026</p>
+        </div>
 
         <div className="projects-layout">
           <div className="projects-list">

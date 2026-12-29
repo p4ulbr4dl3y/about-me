@@ -1,135 +1,144 @@
 /* ========================================
-   Hero / About Section
+   Hero / About — terminal window card
    ======================================== */
 
-.hero-section {
-    position: relative;
+.hero-window {
+    background-color: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-lg);
     overflow: hidden;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        0 40px 80px -60px rgba(0, 0, 0, 0.9);
 }
 
-.hero-content {
-    max-width: 900px;
-    width: 100%;
-    margin: 0 auto;
-    position: relative;
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+.window-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    padding: 0.6rem var(--s-4);
+    background-color: var(--surface-2);
+    border-bottom: 1px solid var(--line);
+    font-size: var(--text-2xs);
+    color: var(--text-dim);
+}
+
+.window-dots {
+    display: inline-flex;
+    gap: 0.35rem;
+    flex-shrink: 0;
+}
+
+.window-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--line-strong);
+}
+
+.window-dots span:first-child {
+    background-color: var(--accent-line);
+}
+
+.window-path {
+    color: var(--text-muted);
     overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.window-path .prompt {
+    color: var(--accent);
+}
+
+.window-tag {
+    margin-left: auto;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.6875rem;
 }
 
 .hero-body {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 2rem;
-    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'text avatar';
+    gap: var(--s-5);
+    align-items: start;
+    padding: clamp(1.25rem, 3vw, 2rem);
 }
 
-@media (max-width: 768px) {
-    .hero-body {
-        flex-direction: column-reverse;
-        text-align: left;
-        gap: 1.5rem;
-    }
+.hero-text {
+    grid-area: text;
+    min-width: 0;
 }
 
-@media (max-width: 480px) {
-    .hero-body {
-        padding: 1.1rem;
-    }
-
-    .hero-contacts {
-        gap: 0.5rem;
-    }
-
-    .contact-link {
-        font-size: 0.8rem;
-        padding: 0.45rem 0.7rem;
-    }
-}
-
-.avatar-container {
-    flex-shrink: 0;
-    position: relative;
-}
-
-.avatar {
-    position: relative;
-    z-index: 1;
-    max-width: 180px;
-    height: auto;
-    border-radius: 4px;
-    object-fit: cover;
-    border: 2px solid var(--border);
-    filter: grayscale(30%) contrast(1.1);
-    transition: filter 0.3s ease;
-}
-
-.avatar-container:hover .avatar {
-    filter: grayscale(0%) contrast(1);
-}
-
-.hero-text h1 {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 1.5rem;
+.hero-name {
+    font-size: var(--text-xl);
     font-weight: 500;
-    letter-spacing: 0;
-    margin-bottom: 1.25rem;
-    color: var(--text-primary);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 0.35rem;
+}
+
+.hero-role {
+    font-size: var(--text-sm);
+    color: var(--accent);
+    margin-bottom: var(--s-4);
+}
+
+.hero-role .sep {
+    color: var(--text-dim);
+    margin: 0 0.35em;
 }
 
 .bio {
-    color: var(--text-secondary);
-    font-size: 0.95rem;
-    max-width: 100%;
-    line-height: 1.75;
-    letter-spacing: -0.01em;
+    color: var(--text-muted);
+    font-size: var(--text-md);
+    line-height: 1.7;
+    max-width: var(--measure);
 }
 
-.bio-greeting {
-    color: var(--accent);
+.bio p + p {
+    margin-top: 0.7em;
+}
+
+.bio strong {
+    color: var(--text);
     font-weight: 500;
-    margin-bottom: 0.75rem;
-}
-
-.bio p {
-    margin-bottom: 0.75rem;
-}
-
-.bio p:last-child {
-    margin-bottom: 0;
 }
 
 .hero-contacts {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 1.5rem;
+    gap: var(--s-2);
+    margin-top: var(--s-5);
 }
 
 .contact-link {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    min-height: 40px;
-    padding: 0.5rem 0.85rem;
-    background: var(--muted);
-    border: 1px solid var(--border);
+    min-height: var(--tap);
+    padding: 0 0.9rem;
+    background-color: var(--surface-2);
+    border: 1px solid var(--line);
     border-radius: var(--radius);
-    color: var(--text-primary);
+    color: var(--text);
+    font-size: var(--text-xs);
     text-decoration: none;
-    font-size: 0.85rem;
-    font-family: 'JetBrains Mono', monospace;
-    cursor: pointer;
-    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
 .contact-link:hover {
-    border-color: var(--accent);
+    border-color: var(--accent-line);
+    background-color: var(--accent-soft);
     color: var(--accent);
-    background-color: rgba(88, 166, 255, 0.1);
-    transform: translateY(-1px);
+}
+
+.contact-link:active {
+    background-color: var(--surface-3);
 }
 
 .contact-icon {
@@ -137,14 +146,14 @@
     height: 16px;
     object-fit: contain;
     flex-shrink: 0;
-    pointer-events: none;
+    opacity: 0.9;
 }
 
 .contact-arrow {
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-    transition: transform 0.2s ease, color 0.2s ease;
+    font-size: var(--text-2xs);
+    color: var(--text-dim);
     line-height: 1;
+    transition: transform 0.15s ease, color 0.15s ease;
 }
 
 .contact-link:hover .contact-arrow {
@@ -152,8 +161,58 @@
     transform: translate(2px, -2px);
 }
 
+.avatar-container {
+    grid-area: avatar;
+    flex-shrink: 0;
+}
+
+.avatar {
+    display: block;
+    width: 168px;
+    height: 168px;
+    border-radius: var(--radius);
+    object-fit: cover;
+    border: 1px solid var(--line-strong);
+    filter: grayscale(25%);
+    transition: filter 0.4s ease, border-color 0.2s ease;
+}
+
+.avatar-container:hover .avatar {
+    filter: none;
+    border-color: var(--accent-line);
+}
+
 @media (max-width: 768px) {
-    .hero-text h1 {
-        font-size: 1.35rem;
+    .hero-body {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            'avatar'
+            'text';
+        gap: var(--s-4);
+    }
+
+    .avatar {
+        width: 112px;
+        height: 112px;
+    }
+
+    .hero-text {
+    grid-area: text;
+    min-width: 0;
+}
+
+.hero-name {
+        font-size: var(--text-lg);
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-contacts .contact-link {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+
+    .window-tag {
+        display: none;
     }
 }

@@ -1,46 +1,41 @@
-import type { Skill } from '../data/skills'
-import { skillsRow1, skillsRow2, skillsRow3 } from '../data/skills'
+import { skillGroups } from '../data/skills'
 import { resolveAsset } from '../utils/resolveAsset'
 
-function SkillCard({ skill }: { skill: Skill }) {
-  return (
-    <div className="skill-card">
-      <img src={resolveAsset(skill.icon)} alt={skill.name} width="22" height="22" loading="lazy" decoding="async" />
-      <span>{skill.name}</span>
-    </div>
-  )
-}
-
-function MarqueeRow({ skills, direction }: { skills: Skill[]; direction: 'left' | 'right' }) {
-  return (
-    <div className="marquee-row">
-      <div className={`marquee-track track-${direction}`}>
-        <div className="marquee-content">
-          {skills.map((skill) => (
-            <SkillCard key={skill.icon} skill={skill} />
-          ))}
-        </div>
-        <div className="marquee-content" aria-hidden="true">
-          {skills.map((skill) => (
-            <SkillCard key={`${skill.icon}-dup`} skill={skill} />
-          ))}
-        </div>
-      </div>
-    </div>
-  )
-}
+const totalSkills = skillGroups.reduce((sum, group) => sum + group.skills.length, 0)
 
 export function SkillsSection() {
   return (
-    <section className="skills-section" id="skills">
-      <div className="skills-content">
-        <h2 className="section-title">worked with</h2>
-        <div className="skills-card">
-          <div className="marquee-container">
-            <MarqueeRow skills={skillsRow1} direction="left" />
-            <MarqueeRow skills={skillsRow2} direction="right" />
-            <MarqueeRow skills={skillsRow3} direction="left" />
-          </div>
+    <section className="section skills-section" id="skills" aria-labelledby="skills-title">
+      <div className="container">
+        <div className="section-head">
+          <h2 className="section-title" id="skills-title">
+            <span className="sigil" aria-hidden="true">//</span>skills
+          </h2>
+          <p className="section-meta">{totalSkills} инструментов · 3 слоя</p>
+        </div>
+
+        <div className="skills-groups">
+          {skillGroups.map(group => (
+            <div className="skill-group" key={group.id}>
+              <h3 className="skill-group__label">{group.label}</h3>
+              <ul className="skill-list">
+                {group.skills.map(skill => (
+                  <li className="skill-card" key={skill.icon}>
+                    <img
+                      src={resolveAsset(skill.icon)}
+                      alt=""
+                      aria-hidden="true"
+                      width={18}
+                      height={18}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span>{skill.name}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -1,79 +1,187 @@
 /* ========================================
-   ASCII Diagrams
+   ASCII diagrams — readable + fullscreen
    ======================================== */
 
 .ascii-diagram {
-    margin-top: 0.75rem;
+    margin-top: var(--s-2);
 }
 
 .ascii-diagram-toggle {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.5rem;
-    background: var(--muted);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 0.6rem 1rem;
-    color: var(--text-primary);
-    font-family: 'JetBrains Mono', 'Fira Code', monospace;
-    font-size: 0.85rem;
-    cursor: pointer;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
+    gap: var(--s-3);
     width: 100%;
+    min-height: var(--tap);
+    padding: 0.6rem 0.9rem;
+    background-color: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--text);
+    font: inherit;
+    font-size: var(--text-xs);
     text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .ascii-diagram-toggle:hover {
-    border-color: var(--accent);
+    border-color: var(--accent-line);
+    background-color: var(--surface-3);
 }
 
 .diagram-title {
-    color: var(--text-primary);
-    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.diagram-title::before {
+    content: '▤';
+    color: var(--text-dim);
+    font-size: var(--text-2xs);
 }
 
 .diagram-toggle-state {
+    flex-shrink: 0;
+    font-size: var(--text-2xs);
     color: var(--accent);
-    font-size: 0.75rem;
-    opacity: 0.8;
 }
 
 .ascii-diagram-content {
-    background-color: var(--muted);
-    border: 1px solid var(--border);
+    position: relative;
+    background-color: var(--surface-2);
+    border: 1px solid var(--line);
     border-top: none;
     border-radius: 0 0 var(--radius) var(--radius);
-    animation: diagramReveal 0.3s ease-out;
+    animation: diagramReveal 0.25s ease-out;
+}
+
+.ascii-diagram-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0.4rem 0.4rem 0;
+}
+
+.diagram-expand,
+.diagram-close {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 32px;
+    padding: 0 0.6rem;
+    background-color: var(--surface-3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--text-muted);
+    font: inherit;
+    font-size: var(--text-2xs);
+    cursor: pointer;
+}
+
+.diagram-expand:hover,
+.diagram-close:hover {
+    color: var(--accent);
+    border-color: var(--accent-line);
+}
+
+.ascii-diagram-content pre {
+    margin: 0;
+    padding: 0.25rem 0.9rem 1rem;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: var(--text-2xs);
+    line-height: 1.5;
+    color: var(--text);
+    white-space: pre;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    tab-size: 2;
+}
+
+/* ---------- Fullscreen overlay ---------- */
+.diagram-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-modal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(0.75rem, 3vw, 2.5rem);
+    background-color: rgba(7, 8, 9, 0.92);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    animation: diagramFade 0.2s ease-out;
+}
+
+.diagram-panel {
+    display: flex;
+    flex-direction: column;
+    width: min(1400px, 100%);
+    max-height: 100%;
+    background-color: var(--bg);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-lg);
     overflow: hidden;
+    box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.95);
+}
+
+.diagram-panel__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3);
+    padding: 0.6rem 0.6rem 0.6rem 1rem;
+    background-color: var(--surface-2);
+    border-bottom: 1px solid var(--line);
+    font-size: var(--text-2xs);
+    color: var(--text-muted);
+}
+
+.diagram-panel__bar code {
+    color: var(--accent);
+    font-size: var(--text-2xs);
+}
+
+.diagram-panel pre {
+    margin: 0;
+    padding: 1.25rem;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: var(--text-xs);
+    line-height: 1.55;
+    color: var(--text);
+    white-space: pre;
+    overflow: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
 }
 
 @keyframes diagramReveal {
     from {
         opacity: 0;
-        transform: translateY(-10px);
+        transform: translateY(-6px);
     }
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: none;
     }
 }
 
-.ascii-diagram-content pre {
-    color: var(--text-primary);
-    font-family: 'JetBrains Mono', 'Fira Code', monospace;
-    font-size: 0.75rem;
-    line-height: 1.4;
-    padding: 1rem;
-    margin: 0;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    white-space: pre;
+@keyframes diagramFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
 @media (max-width: 480px) {
     .ascii-diagram-content pre {
-        padding: 0.75rem;
-        font-size: 0.72rem;
+        padding: 0.25rem 0.7rem 0.8rem;
+    }
+
+    .diagram-panel pre {
+        padding: 0.9rem;
     }
 }
