@@ -1,33 +1,38 @@
 # AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to AI coding agents when working with code in this repository.
 
 ## Project Overview
 
-Personal portfolio website with a terminal/hacker aesthetic. Content is in Russian. Single-page scrollable layout with three sections: Hero (animated terminal intro), Skills (marquee icon rows), and Projects (horizontal scrolling cards).
+Personal portfolio with a terminal aesthetic. Content is in Russian. Single-page scrollable layout: sticky status-bar header → Hero (`whoami`) → Awards (certificates in a lightbox) → Skills (static grouped chips) → Projects (reading column + sticky index rail) → footer CTA.
+
+Design rules live in `DESIGN_REVIEW.md` — read it before changing anything visual.
 
 ## Commands
 
-- `npm run dev` - Start Vite dev server with HMR
-- `npm run build` - TypeScript check + production build (outputs to `dist/`)
-- `npm run lint` - Run ESLint
-- `npm run preview` - Serve production build locally
-
-No test suite is configured.
+- `npm run dev` - Vite dev server on `0.0.0.0:5173` (served from `/`, so preview proxies work)
+- `npm run build` - TypeScript check + production build to `dist/`
+- `npm run lint` - ESLint
+- `npm test` - Vitest (jsdom); `npm run coverage`
+- `npm run preview` - serve the production build
 
 ## Architecture
 
 **Stack**: React 19 + TypeScript (ES2023) + Vite 8, plain CSS with custom properties.
 
 **Key patterns**:
-- No routing - single-page scrollable site
-- Static data in `src/data/` (skills.ts, projects.ts) - no API calls or backend
-- State: React Context for lightbox only (`LightboxContext.tsx`), component-local state elsewhere
-- Animations: CSS marquee, IntersectionObserver reveals (`RevealSection`), setInterval typewriter in `Hero.tsx`
+- No routing — one scrollable page; section anchors (`#about`, `#awards`, `#skills`, `#projects`, project ids) are the navigation. The app reads `location.hash` on mount so deep links work.
+- Static data in `src/data/` (`projects.ts`, `awards.ts`, `skills.ts`) — no API calls, no backend.
+- State: React Context for the lightbox (`LightboxContext.tsx`, holds a gallery + index for ‹ › paging), component-local state elsewhere.
+- Motion: CSS transitions + IntersectionObserver reveals (`RevealSection`). Every animation is disabled by the global `prefers-reduced-motion` guard; JS smooth-scroll goes through `src/utils/motion.ts`.
 
-**Asset handling**: `src/utils/resolveAsset.ts` resolves paths relative to Vite's `BASE_URL` (`/about-me/`). All public assets live in `public/assets/`.
+**Styling**: all tokens (colors, type scale, spacing, z-index, `--tap: 44px`, `--measure: 68ch`) are declared once in `src/styles/variables.css`. Components must use tokens — raw hex/rgba outside `variables.css` is a bug. Contrast pairs were verified (WCAG AA): don't add new text colors without checking.
 
-**Deployment**: GitHub Pages via `.github/workflows/deploy.yml` on push to `main`. The `base: '/about-me/'` in `vite.config.ts` matches the Pages subpath.
+**Assets**: `src/utils/resolveAsset.ts` resolves paths against Vite's `BASE_URL` (`/about-me/` in prod, `/` in dev). Public files live in `public/assets/`.
+- Animated demo webp files are large; each has a `*-poster.webp` first frame that renders inline (`poster` in `projects.ts`), the animation loads only when the lightbox opens. Never autoplay them inline.
+- Every project image declares `width`/`height` — keep them accurate, they prevent CLS.
+
+**Deployment**: GitHub Pages via `.github/workflows/deploy.yml` on push to `main`.
 
 ## File Organization
 
@@ -35,10 +40,10 @@ No test suite is configured.
 src/
   components/   # All React components (no co-located styles)
   data/         # Static content definitions
-  styles/       # CSS files in styles/components/
-  utils/        # Utility functions (resolveAsset.ts)
+  styles/       # variables.css, layout.css, styles/components/*
+  utils/        # resolveAsset.ts, motion.ts
 public/
-  assets/       # Images, icons, demo GIFs, ASCII diagram .txt files
+  assets/       # Images, icons, og.png, ASCII diagram .txt files
 ```
 
 ## Commits
@@ -52,7 +57,7 @@ Use conventional commits format, keep messages short:
 Types: `feat`, `fix`, `refactor`, `style`, `chore`, `docs`, `ci`
 
 Examples:
-- `feat(hero): add typewriter animation`
+- `feat(hero): add terminal window chrome`
 - `fix(assets): resolve paths relative to BASE_URL`
 - `ci(deploy): add GitHub Pages workflow`
 
@@ -60,10 +65,7 @@ Examples:
 
 `.claude/skills/` holds vendored agent skills (see `.claude/skills/README.md`).
 
-**`ui-ux-pro-max`** — use it whenever a task changes how the site looks, feels,
-moves, or is interacted with: new sections, color/typography/spacing decisions,
-layout, animation, accessibility, chart styling, UI review. Skip it for pure
-logic, build, or CI work.
+**`ui-ux-pro-max`** — use it whenever a task changes how the site looks, feels, moves, or is interacted with: new sections, color/typography/spacing decisions, layout, animation, accessibility, chart styling, UI review. Skip it for pure logic, build, or CI work.
 
 ```bash
 cd .claude/skills/ui-ux-pro-max
@@ -72,7 +74,4 @@ python3 scripts/search.py "<query>" --stack react         # stack: react (this r
 python3 scripts/search.py "<product> <keywords>" --design-system
 ```
 
-Query with one dominant intent and 2–5 terms; read `SKILL.md` for the full
-workflow and `references/quick-reference.md` for every UX rule. Results are
-recommendations — they never override the terminal aesthetic and CSS custom
-properties this site is built around.
+Query with one dominant intent and 2–5 terms; read `SKILL.md` for the full workflow and `references/quick-reference.md` for every UX rule. Results are recommendations — they never override the terminal aesthetic, the token system, and the 4.5:1 contrast floor this site is built around.
