@@ -10,7 +10,20 @@ import { RevealSection } from './components/RevealSection'
 
 function App() {
   useEffect(() => {
-    if (window.location.hash) return
+    const hash = window.location.hash.slice(1)
+    if (hash) {
+      let id = hash
+      try {
+        id = decodeURIComponent(hash)
+      } catch {
+        // keep raw hash
+      }
+      const el = document.getElementById(id)
+      if (el) {
+        el.scrollIntoView({ behavior: 'instant' as ScrollBehavior })
+        return
+      }
+    }
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   }, [])
 

@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import type { Project } from '../data/projects'
 import { AsciiDiagram } from './AsciiDiagram'
 import { ImageWithLightbox } from './ImageWithLightbox'
@@ -10,12 +11,52 @@ export function ProjectCard({ project }: ProjectCardProps) {
   const images = project.images ?? []
   const hasImages = images.length > 0
   const isGrid = images.length > 1 && !images[0].fullWidth
+  const [copied, setCopied] = useState(false)
+  const timerRef = useRef<number | undefined>(undefined)
+
+  useEffect(() => () => {
+    if (timerRef.current) window.clearTimeout(timerRef.current)
+  }, [])
+
+  const handleCopy = async () => {
+    const url = `${window.location.origin}${window.location.pathname}#${project.id}`
+    try {
+      await navigator.clipboard.writeText(url)
+    } catch {
+      const textarea = document.createElement('textarea')
+      textarea.value = url
+      textarea.style.position = 'fixed'
+      textarea.style.opacity = '0'
+      document.body.appendChild(textarea)
+      textarea.select()
+      document.execCommand('copy')
+      textarea.remove()
+    }
+    setCopied(true)
+    if (timerRef.current) window.clearTimeout(timerRef.current)
+    timerRef.current = window.setTimeout(() => setCopied(false), 1600)
+  }
 
   return (
     <div className="project-card" id={project.id}>
       <div className="project-header">
         <div className="project-title-area">
-          <h3>{project.title}</h3>
+          <h3>
+            <a className="project-permalink" href={`#${project.id}`}>
+              {project.title}
+            </a>
+          </h3>
+          <button
+            type="button"
+            className={`project-copy-link${copied ? ' is-copied' : ''}`}
+            onClick={handleCopy}
+            aria-label={`Копировать ссылку на проект ${project.title}`}
+          >
+            {copied ? 'скопировано ✓' : 'копировать ссылку'}
+          </button>
+          <span className="sr-only" role="status" aria-live="polite">
+            {copied ? 'Ссылка скопирована' : ''}
+          </span>
         </div>
         {project.tags && project.tags.length > 0 && (
           <div className="project-tags">
