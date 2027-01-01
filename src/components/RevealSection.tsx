@@ -6,16 +6,18 @@ interface RevealSectionProps {
 }
 
 export function RevealSection({ children, delay = 0 }: RevealSectionProps) {
-  const ref = useRef<HTMLElement>(null)
+  const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const el = ref.current
     if (!el) return
 
+    let timeoutId: number | undefined
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setTimeout(() => {
+          timeoutId = window.setTimeout(() => {
             el.classList.add('visible')
           }, delay)
           observer.unobserve(el)
@@ -25,12 +27,17 @@ export function RevealSection({ children, delay = 0 }: RevealSectionProps) {
     )
 
     observer.observe(el)
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      if (timeoutId !== undefined) {
+        window.clearTimeout(timeoutId)
+      }
+    }
   }, [delay])
 
   return (
-    <section ref={ref} className="reveal-section">
+    <div ref={ref} className="reveal-section">
       {children}
-    </section>
+    </div>
   )
 }

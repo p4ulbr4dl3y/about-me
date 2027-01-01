@@ -1,10 +1,11 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useId, useRef } from 'react'
 import { useLightbox } from './useLightbox'
 
 export function Lightbox() {
-  const { isOpen, src, alt, caption, closeLightbox } = useLightbox()
+  const { isOpen, src, alt, caption, triggerElement, closeLightbox } = useLightbox()
   const modalRef = useRef<HTMLDivElement>(null)
   const previousFocusRef = useRef<HTMLElement | null>(null)
+  const captionId = useId()
 
   useEffect(() => {
     if (!isOpen) return
@@ -14,14 +15,23 @@ export function Lightbox() {
         return
       }
       if (e.key !== 'Tab' || !modalRef.current) return
-      const focusables = modalRef.current.querySelectorAll<HTMLElement>(
+      const modal = modalRef.current
+      const focusables = modal.querySelectorAll<HTMLElement>(
         'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
       )
-      if (focusables.length === 0) return
+      const active = document.activeElement as HTMLElement | null
+      if (focusables.length === 0) {
+        e.preventDefault()
+        modal.focus()
+        return
+      }
       const first = focusables[0]
       const last = focusables[focusables.length - 1]
-      const active = document.activeElement as HTMLElement | null
-      if (e.shiftKey && active === first) {
+
+      if (!active || active === modal || !modal.contains(active)) {
+        e.preventDefault()
+        ;(e.shiftKey ? last : first).focus()
+      } else if (e.shiftKey && active === first) {
         e.preventDefault()
         last.focus()
       } else if (!e.shiftKey && active === last) {
@@ -35,12 +45,24 @@ export function Lightbox() {
 
   useEffect(() => {
     if (!isOpen) return
-    previousFocusRef.current = document.activeElement as HTMLElement | null
-    modalRef.current?.focus()
+    previousFocusRef.current =
+      triggerElement ??
+      (document.activeElement instanceof HTMLElement ? document.activeElement : null)
+
+    const background = Array.from(
+      document.querySelectorAll<HTMLElement>('main, .scroll-top-btn'),
+    )
+    for (const el of background) el.setAttribute('inert', '')
+
+    const modal = modalRef.current
+    const firstFocusable = modal?.querySelector<HTMLElement>('.lightbox-close')
+    ;(firstFocusable ?? modal)?.focus()
+
     return () => {
+      for (const el of background) el.removeAttribute('inert')
       previousFocusRef.current?.focus({ preventScroll: true })
     }
-  }, [isOpen])
+  }, [isOpen, triggerElement])
 
   const touchStartPos = useRef<{ x: number; y: number } | null>(null)
 
@@ -83,7 +105,8 @@ export function Lightbox() {
       className="lightbox-modal"
       role="dialog"
       aria-modal="true"
-      aria-label={alt || 'Просмотр изображения'}
+      aria-label="Просмотр изображения"
+      aria-describedby={caption ? captionId : undefined}
       onClick={(e) => {
         if (e.target === e.currentTarget) handleClose(e)
       }}
@@ -94,17 +117,12 @@ export function Lightbox() {
         type="button"
         className="lightbox-close"
         onClick={handleClose}
-        onTouchEnd={(e) => {
-          e.preventDefault()
-          e.stopPropagation()
-          handleClose(e)
-        }}
         aria-label="Закрыть"
       >
         &times;
       </button>
       <img className="lightbox-content" src={src} alt={alt} />
-      {caption && <div className="lightbox-caption">{caption}</div>}
+      {caption && <div id={captionId} className="lightbox-caption">{caption}</div>}
     </div>
   )
 }

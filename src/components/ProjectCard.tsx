@@ -7,6 +7,10 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
+  const images = project.images ?? []
+  const hasImages = images.length > 0
+  const isGrid = images.length > 1 && !images[0].fullWidth
+
   return (
     <div className="project-card" id={project.id}>
       <div className="project-header">
@@ -34,14 +38,15 @@ export function ProjectCard({ project }: ProjectCardProps) {
         <AsciiDiagram key={diagram.file} file={diagram.file} title={diagram.title} />
       ))}
 
-      {project.images && project.images.length > 0 && (
-        <div className={`inference-gallery ${project.images.length > 1 && !project.images[0].fullWidth ? 'inference-gallery-grid' : ''}`}>
-          {project.images.map(image => (
+      {hasImages && (
+        <div className={`inference-gallery ${isGrid ? 'inference-gallery-grid' : 'inference-gallery-fluid'}`}>
+          {images.map(image => (
             <ImageWithLightbox
               key={image.src}
               src={image.src}
               alt={image.alt}
-              fullWidth={image.fullWidth}
+              width={image.width}
+              height={image.height}
             />
           ))}
         </div>

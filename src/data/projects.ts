@@ -1,6 +1,8 @@
 interface ProjectImage {
   src: string
   alt: string
+  width: number
+  height: number
   fullWidth?: boolean
 }
 
@@ -20,6 +22,20 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: 'vector-ai',
+    title: 'vector-ai',
+    tags: ['cv', 'ocr', 'document-ai', 'vlm', 'engineering-docs', 'vector-geometry'],
+    description: [
+      'Проект «Вектор ИИ» — система распознавания инженерных чертежей и технической документации для ООО «Цифровые производственные решения»: векторных PDF и сканов.',
+      'Гибридный пайплайн сочетает разбор текстового слоя и векторной геометрии с детекторами и VLM, превращая листы в структурированные карточки с основной надписью, размерами, спецификациями, допусками и другими данными документа.',
+      'Для технолога есть веб-интерфейс с правками, проверкой и выгрузкой в PLM.',
+    ],
+    images: [
+      { src: '/assets/vector-ai/demo2.webp', alt: 'Вектор ИИ — чертёж детали «Шпиндель» с карточкой распознавания', width: 2880, height: 1800, fullWidth: true },
+      { src: '/assets/vector-ai/demo1.webp', alt: 'Вектор ИИ — открытая спецификация и список файлов', width: 2880, height: 1800, fullWidth: true },
+    ],
+  },
+  {
     id: 'doc2seek',
     title: 'doc2seek',
     tags: ['ocr', 'rag', 'document-ai', 'vlm', 'hybrid-search', 'local-llm'],
@@ -29,7 +45,7 @@ export const projects: Project[] = [
       'Архитектура плагинная: OCR-движки, векторное хранилище, модели и интерфейс подключаются независимо, пайплайны задаются YAML-конфигами. Есть CLI, HTTP API и веб-интерфейс; комплекс работает локально, без облачных API.',
     ],
     images: [
-      { src: '/assets/doc2seek/demo.webp', alt: 'Демонстрация работы doc2seek: загрузка PDF, правка разметки, вопрос по документам и переход к источнику', fullWidth: true },
+      { src: '/assets/doc2seek/demo.webp', alt: 'Демонстрация работы doc2seek: загрузка PDF, правка разметки, вопрос по документам и переход к источнику', width: 1280, height: 720, fullWidth: true },
     ],
   },
   {
@@ -41,9 +57,9 @@ export const projects: Project[] = [
       'Работает на открытых данных ДЗЗ: строит консервативную базовую линию, учитывает неопределённость и определяет причины потерь леса по спутниковым снимкам. В интерфейсе есть карта запасов, сравнение снимков до и после, сценарии и попиксельный разбор участка, а результаты выгружаются в верификационный отчёт.',
     ],
     images: [
-      { src: '/assets/geo-carbon-mrv/demo1.webp', alt: 'Сравнение снимков Sentinel-2 до и после воздействия со слоем dNBR', fullWidth: true },
-      { src: '/assets/geo-carbon-mrv/demo2.webp', alt: 'Карта запасов и нарушений полога с попиксельным инспектором', fullWidth: true },
-      { src: '/assets/geo-carbon-mrv/demo3.webp', alt: 'Блок MRV: углеродный баланс, интервал неопределенности и динамика запасов', fullWidth: true },
+      { src: '/assets/geo-carbon-mrv/demo1.webp', alt: 'Сравнение снимков Sentinel-2 до и после воздействия со слоем dNBR', width: 2560, height: 1426, fullWidth: true },
+      { src: '/assets/geo-carbon-mrv/demo2.webp', alt: 'Карта запасов и нарушений полога с попиксельным инспектором', width: 2560, height: 1426, fullWidth: true },
+      { src: '/assets/geo-carbon-mrv/demo3.webp', alt: 'Блок MRV: углеродный баланс, интервал неопределённости и динамика запасов', width: 2560, height: 1426, fullWidth: true },
     ],
   },
   {
@@ -56,12 +72,12 @@ export const projects: Project[] = [
       'Ночью картинка собирается с двух сенсоров: тепловизор видит борт в темноте, а обычная камера считывает цвета огней. Сам сервис работает по MQTT в связке с радаром: радар засекает цель, камера наводится на борт, а сетка определяет, кто идет навстречу.',
     ],
     diagrams: [
-      { file: 'full-pipeline.txt', title: 'full_pipeline.txt' },
-      { file: 'infrared-fusion.txt', title: 'infrared_fusion.txt' },
+      { file: 'full-pipeline.txt', title: 'full_pipeline' },
+      { file: 'infrared-fusion.txt', title: 'infrared_fusion' },
     ],
     images: [
-      { src: '/assets/colreg/original_result_no_expansion.webp', alt: 'Детекция в ИК спектре' },
-      { src: '/assets/colreg/photo_result_nuc_at_2.5.webp', alt: 'Детекция в RGB спектре' },
+      { src: '/assets/colreg/original_result_no_expansion.webp', alt: 'Детекция в ИК спектре', width: 1280, height: 1024 },
+      { src: '/assets/colreg/photo_result_nuc_at_2.5.webp', alt: 'Детекция в RGB спектре', width: 1920, height: 1280 },
     ],
   },
   {
@@ -74,8 +90,8 @@ export const projects: Project[] = [
       'Вся система спроектирована под жесткую экономию токенов: логика работы минимизирует число ходов LLM, отсекает холостые вызовы и не раздувает контекст. Внутри оркестрация субагентов, протокол MCP, скиллы и автоматические Git-чекпоинты для быстрого отката правок.',
     ],
     images: [
-      { src: '/assets/johnston/demo1.webp', alt: 'Johnston — оркестрация субагентов и выполнение плана', fullWidth: true },
-      { src: '/assets/johnston/demo2.webp', alt: 'Johnston — встроенный просмотр диффов изменений', fullWidth: true },
+      { src: '/assets/johnston/demo1.webp', alt: 'Johnston — оркестрация субагентов и выполнение плана', width: 2560, height: 1596, fullWidth: true },
+      { src: '/assets/johnston/demo2.webp', alt: 'Johnston — встроенный просмотр диффов изменений', width: 2560, height: 1596, fullWidth: true },
     ],
   },
   {
@@ -88,8 +104,8 @@ export const projects: Project[] = [
       'Все крутится локально, данные не уходят в облако. Готовый датасет сразу экспортируется в форматы YOLO и COCO.',
     ],
     images: [
-      { src: '/assets/autoboxer/demo1.webp', alt: 'Autoboxer — пакетная разметка датасета', fullWidth: true },
-      { src: '/assets/autoboxer/demo2.webp', alt: 'Autoboxer — интерактивный канвас-редактор', fullWidth: true },
+      { src: '/assets/autoboxer/demo1.webp', alt: 'Autoboxer — пакетная разметка датасета', width: 2560, height: 1434, fullWidth: true },
+      { src: '/assets/autoboxer/demo2.webp', alt: 'Autoboxer — интерактивный канвас-редактор', width: 2560, height: 1434, fullWidth: true },
     ],
   },
   {
@@ -102,9 +118,9 @@ export const projects: Project[] = [
       'Весь стек поднят в Docker: кластер Spark, HDFS, Kafka, Cassandra, MariaDB и мониторинг в Grafana. Запуск периодических джоб завязан на APScheduler.',
     ],
     diagrams: [
-      { file: 'recsys-speed-layer.txt', title: 'speed_layer.txt' },
-      { file: 'recsys-batch-bi.txt', title: 'batch_bi.txt' },
-      { file: 'recsys-batch-recsys.txt', title: 'batch_recsys.txt' },
+      { file: 'recsys-speed-layer.txt', title: 'speed_layer' },
+      { file: 'recsys-batch-bi.txt', title: 'batch_bi' },
+      { file: 'recsys-batch-recsys.txt', title: 'batch_recsys' },
     ],
   },
   {
@@ -117,7 +133,7 @@ export const projects: Project[] = [
       'Для работы сделал веб-интерфейс: общаешься с ассистентом в чате и сразу видишь готовую схему на экране.',
     ],
     images: [
-      { src: '/assets/text2circuit/demo.webp', alt: 'Интерактивный ИИ-ассистент для проектирования электрических схем', fullWidth: true },
+      { src: '/assets/text2circuit/demo.webp', alt: 'Интерактивный ИИ-ассистент для проектирования электрических схем', width: 800, height: 464, fullWidth: true },
     ],
   },
   {
@@ -129,10 +145,10 @@ export const projects: Project[] = [
       'Пайплайн в три этапа. Сначала LocateAnything детектирует фигурки в кадре. Затем вырезаем выбранный объект из фона через SAM или BiRefNet, чтобы убрать визуальный шум окружения. Очищенный кроп отдаем в SigLIP2 для генерации эмбеддинга, а FAISS находит ближайшее совпадение по векторной базе эталонов.',
     ],
     diagrams: [
-      { file: 'lego-minifig-pipeline.txt', title: 'pipeline.txt' },
+      { file: 'lego-minifig-pipeline.txt', title: 'pipeline' },
     ],
     images: [
-      { src: '/assets/lego-minifig/demo.webp', alt: 'Интерфейс системы идентификации LEGO-минифигур' },
+      { src: '/assets/lego-minifig/demo.webp', alt: 'Интерфейс системы идентификации LEGO-минифигур', width: 1148, height: 530 },
     ],
   },
   {
@@ -144,10 +160,10 @@ export const projects: Project[] = [
       'Для работы с окружением реализовал 19 инструментов: создание и запуск ячеек, доступ к терминалу, чтение и запись файлов. Мультимодальный модуль позволяет агенту смотреть на построенные matplotlib-графики и делать выводы по картинке.',
     ],
     diagrams: [
-      { file: 'cellsistant-react-loop.txt', title: 'react_loop.txt' },
+      { file: 'cellsistant-react-loop.txt', title: 'react_loop' },
     ],
     images: [
-      { src: '/assets/cellsistant/demo.webp', alt: 'Cellsistant - демонстрация работы агента', fullWidth: true },
+      { src: '/assets/cellsistant/demo.webp', alt: 'Cellsistant — демонстрация работы агента', width: 1280, height: 665, fullWidth: true },
     ],
   },
   {
@@ -160,7 +176,7 @@ export const projects: Project[] = [
       'Веса квантовал в GGUF q4_k_m: модель весит меньше двух гигабайт и быстро инферится на обычном процессоре без видеокарты.',
     ],
     images: [
-      { src: '/assets/chart-expert/demo.webp', alt: 'Chart Expert - пример анализа графика' },
+      { src: '/assets/chart-expert/demo.webp', alt: 'Chart Expert — пример анализа графика', width: 2438, height: 1286 },
     ],
   },
   {
@@ -173,10 +189,10 @@ export const projects: Project[] = [
       'Веса квантовал в GGUF q4_k_m. Модель весит меньше гигабайта, отвечает без задержек и легко запускается на обычном ноутбуке без GPU.',
     ],
     diagrams: [
-      { file: 'ds-factory-structure.txt', title: 'data_generation.txt' },
+      { file: 'ds-factory-structure.txt', title: 'data_generation' },
     ],
     images: [
-      { src: '/assets/datascience-expert/demo.webp', alt: 'DataScience Expert - демонстрация работы модели', fullWidth: true },
+      { src: '/assets/datascience-expert/demo.webp', alt: 'DataScience Expert — демонстрация работы модели', width: 800, height: 661, fullWidth: true },
     ],
   },
   {
@@ -189,8 +205,8 @@ export const projects: Project[] = [
       'Выдача объединяет четыре независимых потока через Reciprocal Rank Fusion. Итоговый список кандидатов переупорядочивает кросс-энкодер Llama Nemotron Reranker 1B с эвристическим бустингом по датам и участникам диалога.',
     ],
     diagrams: [
-      { file: 'vk-search-indexing.txt', title: 'indexing.txt' },
-      { file: 'vk-search-retrieval.txt', title: 'retrieval.txt' },
+      { file: 'vk-search-indexing.txt', title: 'indexing' },
+      { file: 'vk-search-retrieval.txt', title: 'retrieval' },
     ],
   },
   {
@@ -203,10 +219,10 @@ export const projects: Project[] = [
       'Расхождение между прогнозами сразу вскрывает аномалию: незапланированную остановку, дрейф или резкую смену курса внутри слепой зоны.',
     ],
     diagrams: [
-      { file: 'ais-anomaly-architecture.txt', title: 'architecture.txt' },
+      { file: 'ais-anomaly-architecture.txt', title: 'architecture' },
     ],
     images: [
-      { src: '/assets/ais-anomaly/demo.webp', alt: 'AIS Anomaly Detection - результаты анализа' },
+      { src: '/assets/ais-anomaly/demo.webp', alt: 'AIS Anomaly Detection — результаты анализа', width: 2400, height: 900 },
     ],
   },
   {
@@ -219,10 +235,10 @@ export const projects: Project[] = [
       'В отличие от нейросетей, здесь нет черного ящика: конфликты правил разруливаются строгими приоритетами, а каждая рекомендация полностью трассируется со ссылками на конкретные пункты правил.',
     ],
     diagrams: [
-      { file: 'colreg-expert-architecture.txt', title: 'architecture.txt' },
+      { file: 'colreg-expert-architecture.txt', title: 'architecture' },
     ],
     images: [
-      { src: '/assets/colreg-expert/demo.webp', alt: 'Colreg Expert System — интерфейс экспертной системы' },
+      { src: '/assets/colreg-expert/demo.webp', alt: 'Colreg Expert System — интерфейс экспертной системы', width: 2560, height: 1484 },
     ],
   },
   {
@@ -235,7 +251,7 @@ export const projects: Project[] = [
       'Для работы сделал веб-интерфейс: в no-code конструкторе собираешь схему нужных полей, загружаешь файл и на лету получаешь заполненную структуру.',
     ],
     images: [
-      { src: '/assets/doc2json/demo.webp', alt: 'Интерфейс системы извлечения структурированных данных doc2json', fullWidth: true },
+      { src: '/assets/doc2json/demo.webp', alt: 'Интерфейс системы извлечения структурированных данных doc2json', width: 1280, height: 746, fullWidth: true },
     ],
   },
 ]

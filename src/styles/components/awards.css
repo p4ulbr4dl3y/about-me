@@ -2,10 +2,6 @@
    Awards Section - Minimal Card Style
    ======================================== */
 
-.awards-section {
-    padding: 3rem 2rem 3.5rem;
-}
-
 .awards-content {
     max-width: 900px;
     width: 100%;
@@ -45,13 +41,24 @@
     border-bottom: none;
 }
 
-.award-row:hover {
-    background-color: rgba(88, 166, 255, 0.05);
-    padding-left: 1.5rem;
+.award-row:active {
+    background-color: rgba(88, 166, 255, 0.09);
 }
 
-.award-row:hover .award-title {
-    color: #fff;
+@media (hover: hover) {
+    .award-row:hover {
+        background-color: rgba(88, 166, 255, 0.05);
+        padding-left: 1.5rem;
+    }
+
+    .award-row:hover .award-title {
+        color: var(--text-primary);
+    }
+
+    .award-row:hover .award-arrow {
+        color: var(--accent);
+        transform: translate(2px, -2px);
+    }
 }
 
 .award-row:focus-visible {
@@ -77,7 +84,6 @@
 
 .award-bracket {
     color: var(--text-secondary);
-    opacity: 0.45;
 }
 
 .award-title {
@@ -100,18 +106,9 @@
     transition: color 0.15s ease, transform 0.15s ease;
 }
 
-.award-row:hover .award-arrow {
-    color: var(--accent);
-    transform: translate(2px, -2px);
-}
-
 
 /* Mobile responsive */
 @media (max-width: 640px) {
-    .awards-section {
-        padding: 2rem 1.25rem 2.5rem;
-    }
-
     .award-row {
         display: grid;
         grid-template-columns: auto auto 1fr;
@@ -122,10 +119,6 @@
         column-gap: 0.75rem;
         align-items: center;
         padding: 0.85rem 1rem;
-    }
-
-    .award-row:hover {
-        padding-left: 1rem;
     }
 
     .award-year {
@@ -151,10 +144,6 @@
 }
 
 @media (max-width: 480px) {
-    .awards-section {
-        padding: 2rem 0.85rem 2rem;
-    }
-
     .award-row {
         padding: 0.75rem 0.85rem;
     }

@@ -9,7 +9,7 @@ describe('App', () => {
 
     expect(screen.getByText('whoami')).toBeInTheDocument()
     expect(screen.getByText('Привет! Я Егор :)')).toBeInTheDocument()
-    expect(screen.getByText('projects')).toBeInTheDocument()
+    expect(screen.getByText('worked on')).toBeInTheDocument()
     expect(screen.getByText('worked with')).toBeInTheDocument()
     expect(screen.getByText('awards')).toBeInTheDocument()
   })
@@ -22,12 +22,19 @@ describe('App', () => {
     }
   })
 
-  it('renders project navigation buttons', () => {
+  it('renders project navigation links', () => {
     render(<App />)
 
     const nav = screen.getByLabelText('Навигация по проектам')
     expect(nav).toBeInTheDocument()
-    expect(nav.querySelectorAll('button')).toHaveLength(projects.length)
+    expect(nav.querySelectorAll('a')).toHaveLength(projects.length)
+  })
+
+  it('renders an email contact link', () => {
+    render(<App />)
+
+    const link = screen.getByRole('link', { name: /Email.*surovtsev\.e@icloud\.com/i })
+    expect(link).toHaveAttribute('href', 'mailto:surovtsev.e@icloud.com')
   })
 
   it('opens lightbox from a project image', () => {

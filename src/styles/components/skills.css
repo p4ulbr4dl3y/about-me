@@ -22,19 +22,31 @@
     flex-direction: column;
     gap: 1rem;
     overflow: hidden;
-    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
     padding: 1.5rem 0;
     -webkit-user-select: none;
     user-select: none;
     -webkit-touch-callout: none;
 }
 
-@media (hover: hover) {
-    .marquee-container:hover .track-left,
-    .marquee-container:hover .track-right {
-        animation-play-state: paused;
-    }
+.marquee-container::before,
+.marquee-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 10%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.marquee-container::before {
+    left: 0;
+    background: linear-gradient(to right, var(--card-bg), transparent);
+}
+
+.marquee-container::after {
+    right: 0;
+    background: linear-gradient(to left, var(--card-bg), transparent);
 }
 
 .marquee-row {
@@ -46,6 +58,9 @@
 .marquee-track {
     display: flex;
     width: max-content;
+    will-change: transform;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
 }
 
 .marquee-content {
@@ -67,26 +82,37 @@
     .track-right {
         animation: none;
     }
+    .marquee-container::before,
+    .marquee-container::after {
+        display: none;
+    }
     .marquee-container {
-        mask-image: none;
-        -webkit-mask-image: none;
         pointer-events: auto;
         user-select: auto;
     }
     .marquee-row {
-        overflow-x: auto;
-        scrollbar-width: thin;
-        -webkit-overflow-scrolling: touch;
+        overflow-x: visible;
+    }
+    .marquee-track {
+        width: 100%;
+    }
+    .marquee-content {
+        flex-wrap: wrap;
+        padding-right: 0;
+    }
+    .marquee-content[aria-hidden="true"] {
+        display: none;
     }
 }
 
 @keyframes scroll-left {
-    to { transform: translateX(-50%); }
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
 }
 
 @keyframes scroll-right {
-    from { transform: translateX(-50%); }
-    to { transform: translateX(0); }
+    from { transform: translate3d(-50%, 0, 0); }
+    to { transform: translate3d(0, 0, 0); }
 }
 
 .skill-card {
@@ -101,14 +127,8 @@
     white-space: nowrap;
     font-size: 0.85rem;
     cursor: default;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
     -webkit-user-select: none;
     user-select: none;
-}
-
-.skill-card:hover {
-    border-color: var(--accent);
-    background-color: rgba(88, 166, 255, 0.08);
 }
 
 .skill-card img {
